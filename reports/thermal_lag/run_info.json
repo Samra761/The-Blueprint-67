@@ -6,9 +6,10 @@
       "baseline": {
         "alert_time_identical": "41/41",
         "max_abs_alert_diff_s": 0.0,
-        "fa_events": 1,
+        "fa_events": 2,
         "fa_events_published": 1,
         "fa_tests": [
+          64,
           97
         ],
         "fa_tests_published": [
@@ -17,11 +18,12 @@
         "iss_alert_identical": "41/41"
       },
       "ablation": {
-        "alert_time_identical": "41/41",
-        "max_abs_alert_diff_s": 0.0,
-        "fa_events": 1,
+        "alert_time_identical": "40/41",
+        "max_abs_alert_diff_s": 1.0,
+        "fa_events": 2,
         "fa_events_published": 1,
         "fa_tests": [
+          64,
           97
         ],
         "fa_tests_published": [
@@ -31,11 +33,11 @@
       }
     }
   },
-  "runtime_s": 330,
-  "python": "3.13.9",
-  "scikit_learn": "1.7.2",
-  "numpy": "2.3.5",
-  "pandas": "2.3.3",
+  "runtime_s": 261,
+  "python": "3.13.18",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
   "outer_folds": 8,
   "inner_folds": 4,
   "persistence_s": 3,

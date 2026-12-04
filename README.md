@@ -211,6 +211,7 @@ python scripts/verify_repo.py          # or: make verify
 | `audit` | `scripts/audit_same_tests.py` re-runs into a temp dir and reproduces the committed audit byte-for-byte (timestamp excluded) |
 | `chained` | Stage 1 detection, latency and FAR and the chained accuracies recomputed from `chained_loto_per_test.csv`; latency percentiles from `chained_loto_latency_ms.csv`; Stage 1 identical under both label policies; leakage self-checks passed; `summary.md` re-rendered byte-identically |
 | `sensors` | All 24 study files present; 300 DPI figures; all 255 channel subsets (LOTO and 8-fold) recomputed from `per_test_*.csv.gz`; Markdown table = CSV |
+| `thermal` | Thermal-lag study run on the pinned scikit-learn line; its baseline and `plume_t` ablation equal the sensor study test by test; curves and summary table recomputed from the per-test file |
 | `causality` | Trailing-window and ratio features are bit-identical up to *t* after the future is replaced by noise |
 | `tests` | 16 root unit tests (`tests/`) and 23 sensor-workspace tests |
 
@@ -232,6 +233,7 @@ python scripts/verify_repo.py --full             # run them (or: make full)
 | Stage 2, LOTO-38 | `python src/classifier.py` | yes | 5 min |
 | Sensor sensitivity | `python src/sensor_sensitivity.py` | no | about 1.5 h (2 vCPU) |
 | Chained LOTO-41 | `python src/evaluate_chained.py` | no | about 1.3 h (4619 s recorded) |
+| Thermal-lag simulation | `python src/thermal_lag.py` | no | about 5 min (2 vCPU) |
 
 The raw SAME CSVs are not committed. Fetch them from NASA PSI with `python src/fetch_psi.py` (configure `.env` from `.env.example`) into `data/raw/<material>/`. `src/load.py` now aborts if the loaded tests disagree with `data/same_label_manifest.csv`.
 
@@ -262,6 +264,7 @@ The-Blueprint-67/
 │   ├── anomaly.py            Stage 1 per-channel Isolation Forest detector
 │   ├── classifier.py         legacy Stage 2 (LightGBM / RF, LOTO-38)
 │   ├── sensor_sensitivity.py Task 4: per-sensor and subset ablation
+│   ├── thermal_lag.py        Task 6: plume_t ablation and simulated sensor delay
 │   └── evaluate_chained.py   Task 5: causal chained LOTO-41 + latency + leakage checks
 ├── scripts/
 │   ├── verify_repo.py        fast verification / --full reproduction
@@ -272,7 +275,8 @@ The-Blueprint-67/
 ├── reports/
 │   ├── anomaly/              legacy Stage 1 (8-fold) tables and figures
 │   ├── classifier/           legacy Stage 2 (LOTO-38) tables and figures
-│   └── sensor_sensitivity/   Task 4 tables and 300 DPI figures
+│   ├── sensor_sensitivity/   Task 4 tables and 300 DPI figures
+│   └── thermal_lag/          Task 6 tables and figures
 ├── dashboard/app.py          Streamlit dashboard
 ├── Sensor_Systems_and_Telemetry_Integration/   telemetry packets, registry, adapter (v2.1.6)
 ├── docs/reports/             technical report (PDF, DOCX)
