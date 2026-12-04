@@ -30,6 +30,10 @@ It checks, in order:
   sensors    reports/sensor_sensitivity/: all files and 300 DPI figures exist;
              all 255 subset rows recomputed from per_test_*.csv.gz; the
              Markdown table agrees with the CSV.
+  thermal    reports/thermal_lag/: all files exist; run on the reference
+             scikit-learn line; heater-aligned baseline and plume_t ablation
+             equal the sensor study test by test; curves.csv and
+             summary_table.md recomputed from per_test.csv.gz.
   causality  trailing-window features at time t are bit-identical when every
              sample after t is replaced by noise (no look-ahead leakage).
   tests      root unit tests (tests/) and the sensor-workspace suite.
@@ -62,6 +66,7 @@ PACKETS = SENSOR / "ml_lead_handoff" / "SAME_R_WIDE_PACKETS.jsonl"
 CHECKSUMS = SENSOR / "FILE_CHECKSUMS.json"
 RESULTS = ROOT / "results"
 SENS = ROOT / "reports" / "sensor_sensitivity"
+THERMAL = ROOT / "reports" / "thermal_lag"
 CHANNELS = ["iss_obs", "iss_sct", "sts", "ion_a", "ion_b", "ptrak", "dtb", "plume_t"]
 N_TESTS, N_PACKETS = 41, 58386
 
@@ -485,6 +490,71 @@ def check_sensors(c: Check):
              if not mism else f"disagree for {mism}")
 
 
+def check_thermal(c: Check):
+    """reports/thermal_lag/: files, reference library version, cross-study agreement
+    with the sensor study, and curves/summary recomputed from the per-test file."""
+    import numpy as np
+    import pandas as pd
+    need = ["README.md", "summary_table.md", "curves.csv", "per_fold.csv", "per_test.csv.gz",
+            "run_info.json", "fa_difference_vs_baseline.csv", "delay_by_material.csv",
+            "score_headroom_per_test.csv"] + [
+        f"figures/{n}.{e}" for n in ("fa_rate_curves", "fa_rate_per_fold",
+                                     "delay_vs_false_alarms", "delay_vs_simulated_lag")
+        for e in ("png", "pdf")]
+    miss = [f for f in need if not (THERMAL / f).exists()]
+    c.expect(not miss, "thermal.files", f"{len(need)} files present"
+             if not miss else f"missing {miss}")
+    if miss:
+        return
+
+    info = json.loads((THERMAL / "run_info.json").read_text(encoding="utf-8"))
+    ref_minor = ".".join(REFERENCE_ENV["scikit-learn"].split(".")[:2])
+    got = info.get("scikit_learn", "?")
+    c.expect(got.split(".")[:2] == ref_minor.split("."), "thermal.sklearn",
+             f"run with scikit-learn {got} (reference line {ref_minor}.x), so false-alarm "
+             "counts are comparable with the chained and sensor studies"
+             if got.split(".")[:2] == ref_minor.split(".") else
+             f"run with scikit-learn {got}, reference is {REFERENCE_ENV['scikit-learn']}: "
+             "false-alarm counts are not comparable across studies")
+    if got != REFERENCE_ENV["scikit-learn"] and got.split(".")[:2] == ref_minor.split("."):
+        c.warn("thermal.sklearn_patch", f"patch release {got} differs from pinned "
+               f"{REFERENCE_ENV['scikit-learn']}; agreement with the sensor study is checked below")
+
+    res = pd.read_csv(THERMAL / "per_test.csv.gz")
+    sens = pd.read_csv(SENS / "per_test_gkf8.csv.gz")
+    bad = []
+    for scen, cfg in (("baseline", "full_8ch"), ("ablation", "without_plume_t")):
+        a = res[(res["baseline"] == "heater") & (res["scenario"] == scen)
+                & (res["setting"] == "q1")].set_index("test_id").sort_index()
+        b = sens[sens["config"] == cfg].set_index("test_id").sort_index()
+        if len(a) != N_TESTS or list(a.index) != list(b.index):
+            bad.append(f"{scen}: {len(a)} tests")
+            continue
+        if not np.allclose(a["alert_s"], b["alert_s"], equal_nan=True):
+            bad.append(f"{scen}: alert times")
+        if not (a["fa_events"].to_numpy() == b["fa_events"].to_numpy()).all():
+            bad.append(f"{scen}: false alarms {int(a['fa_events'].sum())} vs "
+                       f"{int(b['fa_events'].sum())}")
+    c.expect(not bad, "thermal.vs_sensor_study",
+             "heater-aligned baseline and plume_t ablation equal the sensor study's 8-fold "
+             "full_8ch / without_plume_t test by test (alert times and false alarms)"
+             if not bad else f"disagree: {bad}")
+
+    import thermal_lag as T
+    cur, _ = T.make_tables(res)
+    ref = pd.read_csv(THERMAL / "curves.csv")
+    mine = cur.round(4).reset_index(drop=True)
+    same = list(mine.columns) == list(ref.columns) and len(mine) == len(ref) and all(
+        np.allclose(mine[col].astype(float), ref[col].astype(float), equal_nan=True)
+        if pd.api.types.is_numeric_dtype(ref[col])
+        else (mine[col].astype(str) == ref[col].astype(str)).all() for col in ref.columns)
+    c.expect(same, "thermal.curves", f"curves.csv ({len(ref)} rows) recomputed from "
+             "per_test.csv.gz" if same else "curves.csv differs from per_test.csv.gz")
+    md = T.summary_md(cur) + "\n" + T.diag_md(cur)
+    c.expect(md == (THERMAL / "summary_table.md").read_text(encoding="utf-8"),
+             "thermal.summary_md", "summary_table.md re-rendered byte-identically")
+
+
 def check_causality(c: Check):
     """Replace every sample after a cut with noise; features up to the cut must not move."""
     import numpy as np
@@ -546,6 +616,7 @@ FULL_STEPS = [
     ("Stage 2 material classifier, LOTO-38", ["src/classifier.py"], "~5 min", True),
     ("Per-sensor sensitivity, LOTO + 8-fold", ["src/sensor_sensitivity.py"], "~1.5 h", False),
     ("Chained causal LOTO-41", ["src/evaluate_chained.py"], "~1.3 h", False),
+    ("Thermal-lag simulation, 8-fold", ["src/thermal_lag.py"], "~6 min (8 CPUs)", False),
 ]
 
 
@@ -587,7 +658,7 @@ def main() -> int:
     steps = [("env", check_env), ("compile", check_compile), ("seed", check_seed),
              ("data", lambda x: check_data(x, cache)), ("labels", lambda x: check_labels(x, cache)),
              ("audit", check_audit), ("chained", check_chained), ("sensors", check_sensors),
-             ("causality", check_causality)]
+             ("thermal", check_thermal), ("causality", check_causality)]
     if not args.skip_tests:
         steps.append(("tests", check_tests))
     timing = {}

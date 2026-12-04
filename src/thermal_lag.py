@@ -127,7 +127,7 @@ def delay_signal(t: np.ndarray, x: np.ndarray, mode: str, d: int,
         return x.copy()
     t = t.astype(int)
     grid = np.arange(t[0], t[-1] + 1)
-    g = pd.Series(x, index=t).reindex(grid).ffill().to_numpy()
+    g = pd.Series(x, index=t).reindex(grid).ffill().to_numpy(copy=True)  # writable under pandas 3 copy-on-write
     if pad == "reflect":
         for i in np.flatnonzero(np.diff(t) > 2):           # at least 2 missing seconds
             a, b = t[i] - grid[0] + 1, t[i + 1] - grid[0]
