@@ -1,0 +1,122 @@
+{
+ "smoke_thr@1FA": {
+  "p90_det": 205.0,
+  "p90_det_ci": [
+   193.0,
+   836.0
+  ],
+  "p90_iss": 250.0,
+  "p90_iss_ci": [
+   193.0,
+   836.0
+  ],
+  "p90_diff": -45.0,
+  "p90_diff_ci": [
+   -45.0,
+   418.0
+  ],
+  "median_paired_diff": -1.0,
+  "median_paired_diff_ci": [
+   -2.0,
+   -1.0
+  ],
+  "mean_paired_diff": -0.14634146341463414,
+  "mean_paired_diff_ci": [
+   -19.123170731707315,
+   25.903658536585347
+  ],
+  "n_earlier_ge10s": 11,
+  "n_later_ge10s": 2,
+  "n_within_2s": 28
+ },
+ "smoke_thr@0FA": {
+  "p90_det": 227.0,
+  "p90_det_ci": [
+   195.0,
+   836.0
+  ],
+  "p90_iss": 250.0,
+  "p90_iss_ci": [
+   196.0,
+   838.0
+  ],
+  "p90_diff": -23.0,
+  "p90_diff_ci": [
+   -43.0,
+   161.0
+  ],
+  "median_paired_diff": -1.0,
+  "median_paired_diff_ci": [
+   -2.0,
+   -1.0
+  ],
+  "mean_paired_diff": -6.219512195121951,
+  "mean_paired_diff_ci": [
+   -14.902439024390244,
+   4.7573170731707135
+  ],
+  "n_earlier_ge10s": 10,
+  "n_later_ge10s": 1,
+  "n_within_2s": 27
+ },
+ "flight_thr@0FA": {
+  "p90_det": 251.0,
+  "p90_det_ci": [
+   194.0,
+   836.0
+  ],
+  "p90_iss": 250.0,
+  "p90_iss_ci": [
+   196.0,
+   838.0
+  ],
+  "p90_diff": 1.0,
+  "p90_diff_ci": [
+   -31.0,
+   161.0
+  ],
+  "median_paired_diff": -1.0,
+  "median_paired_diff_ci": [
+   -1.0,
+   0.0
+  ],
+  "mean_paired_diff": 1.9268292682926829,
+  "mean_paired_diff_ci": [
+   -3.975609756097561,
+   11.121951219512194
+  ],
+  "n_earlier_ge10s": 2,
+  "n_later_ge10s": 1,
+  "n_within_2s": 35
+ },
+ "loco_ptrak@0FA": {
+  "p90_det": 251.0,
+  "p90_det_ci": [
+   194.0,
+   836.0
+  ],
+  "p90_iss": 250.0,
+  "p90_iss_ci": [
+   196.0,
+   838.0
+  ],
+  "p90_diff": 1.0,
+  "p90_diff_ci": [
+   -33.0,
+   154.0
+  ],
+  "median_paired_diff": -1.0,
+  "median_paired_diff_ci": [
+   -2.0,
+   -1.0
+  ],
+  "mean_paired_diff": -3.707317073170732,
+  "mean_paired_diff_ci": [
+   -11.390243902439025,
+   6.024390243902439
+  ],
+  "n_earlier_ge10s": 8,
+  "n_later_ge10s": 1,
+  "n_within_2s": 30
+ }
+}

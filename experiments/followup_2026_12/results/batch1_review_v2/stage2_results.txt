@@ -1,0 +1,19 @@
+paper: fused gate, RF all          heater steady 33/41 F1 0.800 | alarm steady 33/41 F1 0.800 | first 12/41 F1 0.214 | to+60 11/41 F1 0.226 | to+120 11/41 F1 0.233 | to+300 24/41 F1 0.555 | to+600 29/41 F1 0.701 | clock started pre-heater: 1
+fused gate, RF no plume_t          heater steady 26/41 F1 0.617 | alarm steady 25/41 F1 0.582 | first 11/41 F1 0.228 | to+60 10/41 F1 0.222 | to+120 10/41 F1 0.224 | to+300 21/41 F1 0.479 | to+600 26/41 F1 0.617 | clock started pre-heater: 1
+smoke-only system                  heater steady 25/41 F1 0.600 | alarm steady 21/41 F1 0.493 | first 15/41 F1 0.293 | to+60 21/41 F1 0.486 | to+120 20/41 F1 0.467 | to+300 24/41 F1 0.568 | to+600 23/41 F1 0.516 | clock started pre-heater: 1
+temp gate, RF all                  heater steady 24/41 F1 0.561 | alarm steady 24/41 F1 0.578 | first 11/41 F1 0.202 | to+60 10/41 F1 0.213 | to+120 10/41 F1 0.216 | to+300 19/41 F1 0.383 | to+600 19/41 F1 0.396 | clock started pre-heater: 0
+temp gate, RF smoke only           heater steady 17/41 F1 0.362 | alarm steady 17/41 F1 0.378 | first 11/41 F1 0.232 | to+60 10/41 F1 0.222 | to+120 10/41 F1 0.224 | to+300 20/41 F1 0.424 | to+600 19/41 F1 0.395 | clock started pre-heater: 0
+temp gate, RF plume only           heater steady 20/41 F1 0.475 | alarm steady 18/41 F1 0.419 | first 5/41 F1 0.088 | to+60 15/41 F1 0.355 | to+120 19/41 F1 0.455 | to+300 24/41 F1 0.563 | to+600 25/41 F1 0.587 | clock started pre-heater: 0
+temp gate, LogReg all              heater steady 17/41 F1 0.435 | alarm steady 15/41 F1 0.386 | first 5/41 F1 0.053 | to+60 15/41 F1 0.316 | to+120 14/41 F1 0.296 | to+300 21/41 F1 0.512 | to+600 20/41 F1 0.491 | clock started pre-heater: 0
+temp gate, LogReg smoke only       heater steady 17/41 F1 0.434 | alarm steady 16/41 F1 0.401 | first 9/41 F1 0.154 | to+60 7/41 F1 0.092 | to+120 9/41 F1 0.146 | to+300 16/41 F1 0.392 | to+600 16/41 F1 0.397 | clock started pre-heater: 0
+LATCHED ALARM
+fused gate, RF all                 heater steady 31/41 F1 0.747 | alarm steady 31/41 F1 0.747 | first 12/41 F1 0.214 | to+60 12/41 F1 0.257 | to+120 11/41 F1 0.230 | to+300 25/41 F1 0.576 | to+600 30/41 F1 0.722 | clock started pre-heater: 1
+fused gate, RF no plume_t          heater steady 25/41 F1 0.597 | alarm steady 25/41 F1 0.597 | first 11/41 F1 0.228 | to+60 11/41 F1 0.247 | to+120 10/41 F1 0.223 | to+300 20/41 F1 0.452 | to+600 27/41 F1 0.645 | clock started pre-heater: 1
+smoke-only system                  heater steady 25/41 F1 0.602 | alarm steady 25/41 F1 0.587 | first 15/41 F1 0.293 | to+60 21/41 F1 0.480 | to+120 21/41 F1 0.472 | to+300 23/41 F1 0.547 | to+600 25/41 F1 0.587 | clock started pre-heater: 1
+temp gate, RF all                  heater steady 31/41 F1 0.747 | alarm steady 31/41 F1 0.747 | first 11/41 F1 0.202 | to+60 11/41 F1 0.242 | to+120 10/41 F1 0.216 | to+300 25/41 F1 0.576 | to+600 30/41 F1 0.722 | clock started pre-heater: 0
+temp gate, RF smoke only           heater steady 25/41 F1 0.597 | alarm steady 25/41 F1 0.597 | first 11/41 F1 0.232 | to+60 11/41 F1 0.247 | to+120 10/41 F1 0.222 | to+300 21/41 F1 0.468 | to+600 27/41 F1 0.645 | clock started pre-heater: 0
+SEEDS (latched, fused gate vs smoke-only; fused gate active-only)
+fused all active [33, 33, 34, 34] mean 33.5
+temp gate all latched [31, 32, 31, 31] mean 31.25
+temp gate smoke latched [25, 25, 25, 25] mean 25.0
+smoke-only latched [25, 25, 24, 25] mean 24.75

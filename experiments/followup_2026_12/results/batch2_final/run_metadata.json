@@ -1,0 +1,47 @@
+{
+  "source_archive": "The-Blueprint-67-main.zip (Library upload 2026-12-11)",
+  "source_result_generation_utc": "2026-11-23T19:11:32+00:00",
+  "input_sha256": {
+    "SAME_R_WIDE_PACKETS.jsonl": "86c944d7e4a7c0016799ef06e470dbecc61c318e3011ac51796a3adfcf826982",
+    "same_label_manifest.csv": "7739321d593cff737d4a3012b311d35ce001f010c910dac4d0977aafab362199"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "stage2_experiment": {
+    "folds": "LOTO-41",
+    "label_policy": "psi101 (41 tests)",
+    "rf_estimators": 20,
+    "rf_other_parameters": {
+      "n_estimators": 20,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample",
+      "random_state": 0,
+      "n_jobs": -1
+    },
+    "training": "Compare existing heater-relative training windows against windows aligned to each training test\u2019s committed out-of-fold Stage-1 alarm time.",
+    "evaluation": "Same held-out test windows aligned to its committed out-of-fold Stage-1 alarm; probabilities averaged over alarm-relative onset (0-120 s), later (120-600 s), and full (0-600 s) windows.",
+    "status": "exploratory; 20 trees used for the completed run, not the paper\u2019s 500-tree configuration."
+  },
+  "rate_of_rise_experiment": {
+    "folds": "LOTO-41",
+    "calibration": "For each held-out test, positive temperature slopes from training-fold clean-air observations; 99.9th percentile threshold.",
+    "rule": "Trailing linear-regression slope of plume temperature; three consecutive one-second exceedances.",
+    "slope_windows_s": [
+      5,
+      10,
+      30
+    ],
+    "simulated_first_order_sensor_time_constants_s": [
+      0,
+      15,
+      30,
+      60
+    ],
+    "status": "exploratory; threshold quantile fixed at 0.999 for all scenarios; no test-fold tuning."
+  }
+}
