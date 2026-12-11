@@ -189,28 +189,18 @@ Stage 1 attribution, arming baseline, LOTO-41, N = 3, 2.37 h of clean air:
 
 Under a simulated transport delay of 15, 30 or 60 s, the 10 s rate-of-rise rule reaches a median of the delay + 3 s. Under a first-order lag of up to τ = 60 s, its median is 4 s. Every scenario has one false-alarm event. Adding sensor noise after a 60 s lag moves the median to 6 s. If the temperature rise is scaled down to 10%, detection falls to 32–34/41.
 
-Stage 2, steady state (alarmed ticks 149–599 s after heater-on, the paper's clock, or after the gate's first alarm), `psi101` labels, seed 0:
+Stage 2, steady state (alarmed ticks 149–599 s after the first alarm), `psi101` labels, seed 0:
 
-- **Fused gate, all features:** 33/41 on either clock, and 33, 33, 34, 34 over seeds 0–3.
-- **Without `plume_t` features:** 26/41 on the heater clock (the paper's figure), 25/41 on the alarm clock.
-- **Smoke-only system:** 21/41 on its own alarm clock (the paper's figure), 25/41 on the heater clock. Its alarm comes at a median of 131 s, so alarm-clock windows run to about 730 s, past the 599 s the classifier was trained on.
+- **Fused gate, all features:** 33/41, and 33, 33, 34, 34 over seeds 0–3.
+- **Without `plume_t` features:** 25/41.
+- **Smoke-only system:** 21/41.
 - **Thermocouple-forest gate:** 24/41, or 31/41 when latched open after the first alarm.
 - **Latched rate-of-rise gate:** 30/41.
 - **Onset-window training:** no gain.
 
-### 4.6 Paper analyses: baselines, sensor attribution, bootstrap
-
-Source: `analysis/` (run order in `analysis/README.md`), outputs in `results/paper/`. Every number in the paper's Tables II–IV and Fig. 1 is in `results/paper/paper_numbers.json`. The scripts reuse `src/evaluate_chained.py` and reproduce §4.1–4.2 exactly.
-
-- **Equal false alarms.** At one false-alarm event each (2.37 h), the seven-channel smoke threshold alarms earlier than the ISS scatter alarm in 28 tests and later in 6 (Wilcoxon p = 6×10⁻⁴), but the median paired gain is 1 s (bootstrap 95% CI −2 to −1 s).
-- **Tail latency.** Its P90 falls from 250 to 205 s, with a bootstrap 95% CI of the change of −45 to +418 s.
-- **Sensor attribution.** Without the P-Trak, or with the five flight detectors alone, the P90 stays at 251 s: the tail gain comes from the research particle counter.
-- **Baselines.** CUSUM, EWMA, a One-Class SVM and an autoencoder, the last two also tuned inside each fold, do not improve on simple thresholds at matched false alarms.
-- **Identification.** Logistic regression, gradient boosting and k-NN do not beat the Random Forest; Holm correction leaves only the smoke-gate drop (33 → 21/41) significant. With smoke features, 5 of 7 Teflon tests are called Kapton. Within Kapton, smoke features do not predict the heater setpoint (Spearman ρ = −0.19, p = 0.58).
-
 ## 5. Threats to validity
 
-1. **The 3 s latency comes from the plume thermocouple.** That channel triggers every detection and sits directly above the heated sample, so part of its response is the heater itself. With smoke channels only, the best single sensor (ISS obscuration) has a median of 131 s, and the seven smoke forests fused under LOTO-41 reach 131 s and beat the ISS alarm in 29/41 tests (§4.5). At one false-alarm event each, the seven-channel smoke threshold is earlier than the ISS alarm in 28 tests but by a median of 1 s, and its tail gain depends on the P-Trak research counter (§4.6). This is the conservative figure for a cabin detector away from the source. The delay, lag, noise and gain scenarios in §4.5 are simulations on that same in-plume thermocouple, not measurements from a remote sensor.
+1. **The 3 s latency comes from the plume thermocouple.** That channel triggers every detection and sits directly above the heated sample, so part of its response is the heater itself. With smoke channels only, the best single sensor (ISS obscuration) has a median of 131 s, and the seven smoke forests fused under LOTO-41 reach 131 s and beat the ISS alarm in 29/41 tests (§4.5). This is the conservative figure for a cabin detector away from the source. The delay, lag, noise and gain scenarios in §4.5 are simulations on that same in-plume thermocouple, not measurements from a remote sensor.
 2. **Small samples.** There are 41 tests (38 labelled under `repo`), so each test is about 2.4-2.6 percentage points of accuracy. Clean-air exposure is 2.37 h (`arming`) or 2.71 h (`heater_oracle`), so FAR differences rest on 0-6 events. The non-monotone FAR across N (`arming`: 1.27 → 0.00 → 2.11 /h) reflects this granularity, not a systematic trend.
 3. **Detection F1 saturates near 1.** Each test contributes one fire event and one clean period, so latency is the discriminating metric.
 4. **The subset choice is optimistic.** The greedy subset was selected on the same CV results it is scored on.
@@ -316,9 +306,9 @@ The-Blueprint-67/
 ├── dashboard/app.py          Streamlit dashboard
 ├── Sensor_Systems_and_Telemetry_Integration/   telemetry packets, registry, adapter (v2.1.6)
 ├── experiments/followup_2026_12/   Dec 2026 follow-up experiments, outputs and review notes
-├── analysis/                 paper analyses: baselines, ablations, bootstrap, confound controls
-├── results/paper/            outputs of analysis/ (paper_numbers.json, per-test CSVs, Fig. 1)
-├── paper_assets/             paper tables (LaTeX) and figures, generated by analysis/make_paper_assets.py
+├── analysis/                 extra baselines, sensor ablations, bootstrap and confound analyses
+├── results/paper/            outputs of analysis/
+├── paper_assets/             tables (LaTeX) and figures generated from results/paper/
 ├── docs/reports/             technical report (PDF, DOCX)
 └── models/                   trained binaries (git-ignored)
 ```

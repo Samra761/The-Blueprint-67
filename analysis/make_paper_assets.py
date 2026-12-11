@@ -16,12 +16,8 @@ Writes paper_assets/:
     figures/fig_channel_ablation.pdf  optional: P90 latency by channel set
 (each figure also as .png for a quick look)
 
-In Overleaf, upload the paper_assets folder and use
-    \\input{paper_assets/tables/table2_detection.tex}
-    \\includegraphics[width=\\columnwidth]{paper_assets/figures/fig1_tradeoff.pdf}
-Every table is a complete table environment with caption and label, so it can replace the
-hand-written one directly. The styling block at the top of the figure section (colors, sizes,
-fonts) is the place to change the look of all figures at once.
+Every table is a complete LaTeX table environment with caption and label. The STYLE and
+SERIES block in the figure section sets the colors, sizes and fonts of all figures.
 """
 from __future__ import annotations
 
@@ -36,14 +32,25 @@ import numpy as np
 import pandas as pd
 from scipy.stats import beta, binomtest, kruskal
 
-ROOT = Path(__file__).resolve().parents[1]
+def find_repo() -> Path:
+    """The repository root: the folder holding results/paper/paper_numbers.json."""
+    for c in (Path(__file__).resolve().parents[1], Path.cwd(), Path.cwd().parent):
+        if (c / "results" / "paper" / "paper_numbers.json").exists():
+            return c
+    raise SystemExit("Could not find results/paper/paper_numbers.json.\n"
+                     "Run this script from a copy of the The-Blueprint-67 repository,\n"
+                     "from the repository folder:\n"
+                     "    python analysis/make_paper_assets.py")
+
+
+ROOT = find_repo()
 RES = ROOT / "results" / "paper"
 OUT = ROOT / "paper_assets"
 TAB, FIG = OUT / "tables", OUT / "figures"
 TAB.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(parents=True, exist_ok=True)
 
-N = json.loads((RES / "paper_numbers.json").read_text())
+N = json.loads((RES / "paper_numbers.json").read_text(encoding="utf-8"))
 MAN = pd.read_csv(ROOT / "results" / "same_label_manifest.csv")
 HOURS = N["clean_hours"]
 CLASSES = ["Pyrell", "Cotton Lamp wick", "Silicone", "Kapton", "Teflon"]
@@ -87,7 +94,7 @@ SUP = lambda s: f"$^{{\\mathrm{{{s}}}}}$"
 # ================================================================ Table I
 def table1() -> str:
     pk = json.loads((ROOT / "Sensor_Systems_and_Telemetry_Integration" / "output" / "all_sources" /
-                     "source_SAME_PSI-101-102_smoke_particles_v1.0_packets.json").read_text())
+                     "source_SAME_PSI-101-102_smoke_particles_v1.0_packets.json").read_text(encoding="utf-8"))
     recs = next(v for v in pk.values() if isinstance(v, list))
     a = pd.DataFrame([{"run": r["source_row_metadata"].get("same_run"),
                        "T": r["readings"].get("SAME::sample_temperature_c"),
@@ -284,7 +291,7 @@ def clean(ax):
 
 
 def save(fig, name):
-    fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(FIG / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(FIG / f"{name}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 

@@ -26,9 +26,6 @@ Outputs go to `results/paper/`. Run from the repository root, in this order:
 
 The committed CSV and JSON files in `results/paper/` are enough to rerun steps 6–9 directly.
 
-In Overleaf, upload `paper_assets/` and use `\input{paper_assets/tables/table2_detection.tex}` and
-`\includegraphics[width=\columnwidth]{paper_assets/figures/fig1_tradeoff.pdf}`. The `STYLE` and
-`SERIES` block in `make_paper_assets.py` sets the look of all figures.
 Intermediate pickles (`cache.pkl`, `gates_*.pkl`) are git-ignored and rebuilt by steps 1 and 4.
 
 ## Notes
