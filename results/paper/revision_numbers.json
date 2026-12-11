@@ -1,0 +1,1009 @@
+{
+ "table2": [
+  {
+   "block": "infold",
+   "det": "iss",
+   "detected": 41,
+   "median": 134.0,
+   "p90": 250.0,
+   "fa": 1,
+   "far": [
+    0.4220893422441083,
+    0.01068637691915155,
+    2.3517312941001327
+   ]
+  },
+  {
+   "block": "infold",
+   "det": "smoke_thr",
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "p_sign": 6.938353180885315e-08,
+   "fa": 0,
+   "far": [
+    0.0,
+    0.0,
+    1.5570367024047564
+   ],
+   "p_sign_holm": 6.938353180885315e-07
+  },
+  {
+   "block": "infold",
+   "det": "flight_thr",
+   "detected": 41,
+   "median": 133.0,
+   "p90": 251.0,
+   "earlier": 22,
+   "tie": 11,
+   "later": 8,
+   "p_sign": 0.016124801710247997,
+   "fa": 0,
+   "far": [
+    0.0,
+    0.0,
+    1.5570367024047564
+   ],
+   "p_sign_holm": 0.03452336920599919
+  },
+  {
+   "block": "infold",
+   "det": "loco_ptrak",
+   "detected": 41,
+   "median": 132.0,
+   "p90": 250.0,
+   "earlier": 27,
+   "tie": 11,
+   "later": 3,
+   "p_sign": 8.430331945419312e-06,
+   "fa": 0,
+   "far": [
+    0.0,
+    0.0,
+    1.5570367024047564
+   ],
+   "p_sign_holm": 5.058199167251587e-05
+  },
+  {
+   "block": "infold",
+   "det": "loco_iss_obs",
+   "detected": 41,
+   "median": 134.0,
+   "p90": 255.0,
+   "earlier": 13,
+   "tie": 22,
+   "later": 6,
+   "p_sign": 0.1670684814453125,
+   "fa": 0,
+   "far": [
+    0.0,
+    0.0,
+    1.5570367024047564
+   ],
+   "p_sign_holm": 0.1670684814453125
+  },
+  {
+   "block": "q1",
+   "det": "iss",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 133.0,
+   "p90": 250.0,
+   "earlier": 0,
+   "tie": 41,
+   "later": 0,
+   "p_sign": null,
+   "fa": 1,
+   "far": [
+    0.4220893422441083,
+    0.01068637691915155,
+    2.3517312941001327
+   ]
+  },
+  {
+   "block": "q1",
+   "det": "smoke_thr",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 132.0,
+   "p90": 200.0,
+   "earlier": 30,
+   "tie": 8,
+   "later": 3,
+   "p_sign": 1.4011748135089874e-06,
+   "fa": 5,
+   "far": [
+    2.1104467112205416,
+    0.685256302547346,
+    4.925078612447135
+   ],
+   "p_sign_holm": 9.808223694562912e-06
+  },
+  {
+   "block": "q1",
+   "det": "smoke_if",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 131.0,
+   "p90": 198.0,
+   "earlier": 29,
+   "tie": 10,
+   "later": 2,
+   "p_sign": 4.628673195838928e-07,
+   "fa": 6,
+   "far": [
+    2.53253605346465,
+    0.9293960971470352,
+    5.512264800218932
+   ],
+   "p_sign_holm": 3.7550926208496094e-06
+  },
+  {
+   "block": "q1",
+   "det": "cusum",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 138.0,
+   "p90": 260.0,
+   "earlier": 12,
+   "tie": 0,
+   "later": 29,
+   "p_sign": 0.011507789735333063,
+   "fa": 3,
+   "far": [
+    1.266268026732325,
+    0.2611349094177705,
+    3.700572523282022
+   ],
+   "p_sign_holm": 0.03452336920599919
+  },
+  {
+   "block": "q1",
+   "det": "ewma",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 137.0,
+   "p90": 259.0,
+   "earlier": 10,
+   "tie": 0,
+   "later": 31,
+   "p_sign": 0.0014504910141113214,
+   "fa": 1,
+   "far": [
+    0.4220893422441083,
+    0.01068637691915155,
+    2.3517312941001327
+   ],
+   "p_sign_holm": 0.007252455070556607
+  },
+  {
+   "block": "q1",
+   "det": "ocsvm",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 131.0,
+   "p90": 198.0,
+   "earlier": 33,
+   "tie": 8,
+   "later": 0,
+   "p_sign": 2.3283064365386963e-10,
+   "fa": 12,
+   "far": [
+    5.0650721069293,
+    2.6171966691757516,
+    8.847661645378949
+   ],
+   "p_sign_holm": 2.7939677238464355e-09
+  },
+  {
+   "block": "q1",
+   "det": "ocsvm_tuned",
+   "op": "m1.25",
+   "ref": "iss@m2.0",
+   "detected": 40,
+   "median": 134.0,
+   "p90": 302.90000000000066,
+   "earlier": 7,
+   "tie": 11,
+   "later": 23,
+   "p_sign": 0.005222879350185395,
+   "fa": 0,
+   "far": [
+    0.0,
+    0.0,
+    1.5570367024047564
+   ],
+   "p_sign_holm": 0.02089151740074158
+  },
+  {
+   "block": "q1",
+   "det": "ae",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 139.0,
+   "p90": 668.0,
+   "earlier": 0,
+   "tie": 12,
+   "later": 29,
+   "p_sign": 3.725290298461914e-09,
+   "fa": 1,
+   "far": [
+    0.4220893422441083,
+    0.01068637691915155,
+    2.3517312941001327
+   ],
+   "p_sign_holm": 4.0978193283081055e-08
+  },
+  {
+   "block": "q1",
+   "det": "ae_tuned",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 40,
+   "median": 138.0,
+   "p90": 684.8000000000002,
+   "earlier": 1,
+   "tie": 14,
+   "later": 26,
+   "p_sign": 4.172325134277344e-07,
+   "fa": 1,
+   "far": [
+    0.4220893422441083,
+    0.01068637691915155,
+    2.3517312941001327
+   ],
+   "p_sign_holm": 3.7550926208496094e-06
+  },
+  {
+   "block": "inplume",
+   "det": "fused8_if",
+   "op": "q1.0",
+   "ref": "iss@q1.0",
+   "detected": 41,
+   "median": 3.0,
+   "p90": 5.0,
+   "earlier": 41,
+   "tie": 0,
+   "later": 0,
+   "p_sign": 9.094947017729282e-13,
+   "fa": 5,
+   "far": [
+    2.1104467112205416,
+    0.685256302547346,
+    4.925078612447135
+   ],
+   "p_sign_holm": 1.1823431123048067e-11
+  }
+ ],
+ "n_comparisons": 13,
+ "infold_summary": {
+  "loso|far042|smoke_thr": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 256.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 21,
+    "m1.5": 10,
+    "m1.25": 10
+   },
+   "earlier": 27,
+   "tie": 9,
+   "later": 5,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.0026555960003644403,
+   "p_wilcoxon_pratt": 0.0007189071915073544,
+   "p_sign": 0.00011307420209050179,
+   "p90_change_ci": [
+    -43.0,
+    277.0
+   ]
+  },
+  "loso|far042|flight_thr": {
+   "detected": 41,
+   "median": 133.0,
+   "p90": 250.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.5": 28,
+    "m5.0": 5,
+    "m2.0": 5,
+    "m3.0": 3
+   },
+   "earlier": 21,
+   "tie": 13,
+   "later": 7,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.14168123011745565,
+   "p_wilcoxon_pratt": 0.04052498758558255,
+   "p_sign": 0.012540951371192932,
+   "p90_change_ci": [
+    -31.0,
+    161.0
+   ]
+  },
+  "loso|far042|loco_iss_obs": {
+   "detected": 41,
+   "median": 134.0,
+   "p90": 257.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 21,
+    "m1.5": 10,
+    "m1.25": 10
+   },
+   "earlier": 12,
+   "tie": 20,
+   "later": 9,
+   "median_paired_diff": 0.0,
+   "p_wilcoxon": 0.19122312621816007,
+   "p_wilcoxon_pratt": 0.35077960623249793,
+   "p_sign": 0.6636238098144531,
+   "p90_change_ci": [
+    -43.0,
+    278.0
+   ]
+  },
+  "loso|far042|loco_iss_sct": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 256.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 23,
+    "m3.0": 18
+   },
+   "earlier": 27,
+   "tie": 7,
+   "later": 7,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.006200048296395448,
+   "p_wilcoxon_pratt": 0.0028082750654989134,
+   "p_sign": 0.0008213953115046024,
+   "p90_change_ci": [
+    -45.0,
+    277.0
+   ]
+  },
+  "loso|far042|loco_sts": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 256.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 21,
+    "m1.5": 10,
+    "m1.25": 10
+   },
+   "earlier": 27,
+   "tie": 9,
+   "later": 5,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.0026555960003644403,
+   "p_wilcoxon_pratt": 0.0007189071915073544,
+   "p_sign": 0.00011307420209050179,
+   "p90_change_ci": [
+    -43.0,
+    277.0
+   ]
+  },
+  "loso|far042|loco_ion_a": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 256.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 21,
+    "m1.5": 20
+   },
+   "earlier": 27,
+   "tie": 9,
+   "later": 5,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.00265501398177128,
+   "p_wilcoxon_pratt": 0.0007188124807677878,
+   "p_sign": 0.00011307420209050179,
+   "p90_change_ci": [
+    -43.0,
+    277.0
+   ]
+  },
+  "loso|far042|loco_ion_b": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 256.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 21,
+    "m1.5": 10,
+    "m1.25": 10
+   },
+   "earlier": 27,
+   "tie": 9,
+   "later": 5,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.0026555960003644403,
+   "p_wilcoxon_pratt": 0.0007189071915073544,
+   "p_sign": 0.00011307420209050179,
+   "p90_change_ci": [
+    -43.0,
+    277.0
+   ]
+  },
+  "loso|far042|loco_ptrak": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 253.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m3.0": 16,
+    "m1.5": 10,
+    "m1.25": 10,
+    "m5.0": 5
+   },
+   "earlier": 23,
+   "tie": 11,
+   "later": 7,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.1479588389506771,
+   "p_wilcoxon_pratt": 0.038174685933427314,
+   "p_sign": 0.005222879350185395,
+   "p90_change_ci": [
+    -3.0,
+    277.0
+   ]
+  },
+  "loso|far042|loco_dtb": {
+   "detected": 41,
+   "median": 133.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.5": 24,
+    "m1.25": 9,
+    "m3.0": 8
+   },
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 3.1920553709966556e-05,
+   "p_wilcoxon_pratt": 6.11244207714969e-06,
+   "p_sign": 6.938353180885315e-08,
+   "p90_change_ci": [
+    -43.0,
+    161.0
+   ]
+  },
+  "loso|far042|iss": {
+   "detected": 41,
+   "median": 134.0,
+   "p90": 250.0,
+   "fa": 1,
+   "far": 0.4220893422441083,
+   "ops_chosen": {
+    "m2.0": 36,
+    "m1.5": 3,
+    "m3.0": 2
+   }
+  },
+  "loto|far042|smoke_thr": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 22,
+    "m1.5": 13,
+    "m3.0": 4,
+    "m2.0": 1,
+    "m5.0": 1
+   },
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 1.0019682678833338e-05,
+   "p_wilcoxon_pratt": 2.4001131689409245e-06,
+   "p_sign": 6.938353180885315e-08,
+   "p90_change_ci": [
+    -45.0,
+    277.0
+   ]
+  },
+  "loto|far042|flight_thr": {
+   "detected": 41,
+   "median": 133.0,
+   "p90": 251.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.5": 35,
+    "m3.0": 3,
+    "m5.0": 1,
+    "m1.25": 1,
+    "m2.0": 1
+   },
+   "earlier": 22,
+   "tie": 11,
+   "later": 8,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.06707469667702748,
+   "p_wilcoxon_pratt": 0.030158247369188783,
+   "p_sign": 0.016124801710247997,
+   "p90_change_ci": [
+    -31.0,
+    161.0
+   ]
+  },
+  "loto|far042|loco_iss_obs": {
+   "detected": 41,
+   "median": 134.0,
+   "p90": 255.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 22,
+    "m1.5": 13,
+    "m3.0": 4,
+    "m2.0": 1,
+    "m5.0": 1
+   },
+   "earlier": 13,
+   "tie": 22,
+   "later": 6,
+   "median_paired_diff": 0.0,
+   "p_wilcoxon": 0.026659811506508858,
+   "p_wilcoxon_pratt": 0.06205874105982501,
+   "p_sign": 0.1670684814453125,
+   "p90_change_ci": [
+    -45.0,
+    278.0
+   ]
+  },
+  "loto|far042|loco_iss_sct": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 205.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 36,
+    "m3.0": 3,
+    "m2.0": 1,
+    "m5.0": 1
+   },
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "median_paired_diff": -2.0,
+   "p_wilcoxon": 9.793679063774135e-06,
+   "p_wilcoxon_pratt": 2.3359281585340198e-06,
+   "p_sign": 6.938353180885315e-08,
+   "p90_change_ci": [
+    -45.0,
+    277.0
+   ]
+  },
+  "loto|far042|loco_sts": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 24,
+    "m1.5": 13,
+    "m3.0": 3,
+    "m2.0": 1
+   },
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 1.0015876003895883e-05,
+   "p_wilcoxon_pratt": 2.3995199540258055e-06,
+   "p_sign": 6.938353180885315e-08,
+   "p90_change_ci": [
+    -45.0,
+    277.0
+   ]
+  },
+  "loto|far042|loco_ion_a": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.5": 36,
+    "m3.0": 3,
+    "m2.0": 1,
+    "m5.0": 1
+   },
+   "earlier": 31,
+   "tie": 7,
+   "later": 3,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 5.535434192400658e-05,
+   "p_wilcoxon_pratt": 1.462739690464766e-05,
+   "p_sign": 7.660128176212311e-07,
+   "p90_change_ci": [
+    -43.0,
+    277.0
+   ]
+  },
+  "loto|far042|loco_ion_b": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 22,
+    "m1.5": 13,
+    "m3.0": 4,
+    "m2.0": 1,
+    "m5.0": 1
+   },
+   "earlier": 32,
+   "tie": 7,
+   "later": 2,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 1.0019682678833338e-05,
+   "p_wilcoxon_pratt": 2.4001131689409245e-06,
+   "p_sign": 6.938353180885315e-08,
+   "p90_change_ci": [
+    -45.0,
+    277.0
+   ]
+  },
+  "loto|far042|loco_ptrak": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 250.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.25": 21,
+    "m1.5": 14,
+    "m3.0": 5,
+    "m5.0": 1
+   },
+   "earlier": 27,
+   "tie": 11,
+   "later": 3,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 0.00032456757160394874,
+   "p_wilcoxon_pratt": 6.135122660759604e-05,
+   "p_sign": 8.430331945419312e-06,
+   "p90_change_ci": [
+    -33.0,
+    277.0
+   ]
+  },
+  "loto|far042|loco_dtb": {
+   "detected": 41,
+   "median": 132.0,
+   "p90": 227.0,
+   "fa": 0,
+   "far": 0.0,
+   "ops_chosen": {
+    "m1.5": 35,
+    "m3.0": 3,
+    "m1.25": 2,
+    "m5.0": 1
+   },
+   "earlier": 31,
+   "tie": 7,
+   "later": 3,
+   "median_paired_diff": -1.0,
+   "p_wilcoxon": 5.788328502402082e-05,
+   "p_wilcoxon_pratt": 1.5231096605725009e-05,
+   "p_sign": 7.660128176212311e-07,
+   "p90_change_ci": [
+    -43.0,
+    161.0
+   ]
+  },
+  "loto|far042|iss": {
+   "detected": 41,
+   "median": 134.0,
+   "p90": 250.0,
+   "fa": 1,
+   "far": 0.4220893422441083,
+   "ops_chosen": {
+    "m2.0": 39,
+    "m3.0": 1,
+    "m1.5": 1
+   }
+  }
+ },
+ "smoke_pipeline": {
+  "overall": {
+   "fused_all": [
+    33,
+    41,
+    0.8048780487804879,
+    0.6513345325486204,
+    0.9117938983371487,
+    1.4622196447682348e-16
+   ],
+   "fused_smoke": [
+    26,
+    41,
+    0.6341463414634146,
+    0.46936254803283345,
+    0.7787721379389346,
+    1.735009547564992e-09
+   ],
+   "smokeonly_heater_trained": [
+    21,
+    41,
+    0.5121951219512195,
+    0.351342393817416,
+    0.6712209642287262,
+    8.360194899552927e-06
+   ],
+   "smokeonly_alarm_trained": [
+    22,
+    41,
+    0.5365853658536586,
+    0.3742484283137492,
+    0.6934405671485986,
+    1.8530564793388596e-06
+   ]
+  },
+  "per_material": {
+   "fused_all": {
+    "Cotton Lamp wick": [
+     6,
+     7,
+     0.8571428571428571,
+     0.4212768029568048,
+     0.9963897031380994
+    ],
+    "Kapton": [
+     9,
+     11,
+     0.8181818181818182,
+     0.4822441476398273,
+     0.9771688017000404
+    ],
+    "Pyrell": [
+     5,
+     7,
+     0.7142857142857143,
+     0.2904208637373427,
+     0.9633074338239145
+    ],
+    "Silicone": [
+     8,
+     9,
+     0.8888888888888888,
+     0.517503485082663,
+     0.9971908632534008
+    ],
+    "Teflon": [
+     5,
+     7,
+     0.7142857142857143,
+     0.2904208637373427,
+     0.9633074338239145
+    ]
+   },
+   "fused_smoke": {
+    "Cotton Lamp wick": [
+     5,
+     7,
+     0.7142857142857143,
+     0.2904208637373427,
+     0.9633074338239145
+    ],
+    "Kapton": [
+     8,
+     11,
+     0.7272727272727273,
+     0.39025744042757876,
+     0.9397822658270933
+    ],
+    "Pyrell": [
+     4,
+     7,
+     0.5714285714285714,
+     0.184051567640083,
+     0.9010117215574921
+    ],
+    "Silicone": [
+     7,
+     9,
+     0.7777777777777778,
+     0.39990642628368783,
+     0.9718550265221018
+    ],
+    "Teflon": [
+     2,
+     7,
+     0.2857142857142857,
+     0.03669256617608555,
+     0.7095791362626572
+    ]
+   },
+   "smokeonly_heater_trained": {
+    "Cotton Lamp wick": [
+     5,
+     7,
+     0.7142857142857143,
+     0.2904208637373427,
+     0.9633074338239145
+    ],
+    "Kapton": [
+     6,
+     11,
+     0.5454545454545454,
+     0.23379359765934518,
+     0.8325119059362929
+    ],
+    "Pyrell": [
+     4,
+     7,
+     0.5714285714285714,
+     0.184051567640083,
+     0.9010117215574921
+    ],
+    "Silicone": [
+     6,
+     9,
+     0.6666666666666666,
+     0.29929505620854036,
+     0.9251453685803082
+    ],
+    "Teflon": [
+     0,
+     7,
+     0.0,
+     0.0,
+     0.40961639722500337
+    ]
+   },
+   "smokeonly_alarm_trained": {
+    "Cotton Lamp wick": [
+     5,
+     7,
+     0.7142857142857143,
+     0.2904208637373427,
+     0.9633074338239145
+    ],
+    "Kapton": [
+     6,
+     11,
+     0.5454545454545454,
+     0.23379359765934518,
+     0.8325119059362929
+    ],
+    "Pyrell": [
+     4,
+     7,
+     0.5714285714285714,
+     0.184051567640083,
+     0.9010117215574921
+    ],
+    "Silicone": [
+     7,
+     9,
+     0.7777777777777778,
+     0.39990642628368783,
+     0.9718550265221018
+    ],
+    "Teflon": [
+     0,
+     7,
+     0.0,
+     0.0,
+     0.40961639722500337
+    ]
+   }
+  },
+  "confusion_alarm_trained": {
+   "Cotton Lamp wick": {
+    "Cotton Lamp wick": 5,
+    "Kapton": 1,
+    "Pyrell": 1,
+    "Silicone": 1,
+    "Teflon": 0
+   },
+   "Kapton": {
+    "Cotton Lamp wick": 0,
+    "Kapton": 6,
+    "Pyrell": 0,
+    "Silicone": 0,
+    "Teflon": 5
+   },
+   "Pyrell": {
+    "Cotton Lamp wick": 1,
+    "Kapton": 1,
+    "Pyrell": 4,
+    "Silicone": 1,
+    "Teflon": 0
+   },
+   "Silicone": {
+    "Cotton Lamp wick": 0,
+    "Kapton": 0,
+    "Pyrell": 2,
+    "Silicone": 7,
+    "Teflon": 0
+   },
+   "Teflon": {
+    "Cotton Lamp wick": 1,
+    "Kapton": 2,
+    "Pyrell": 0,
+    "Silicone": 0,
+    "Teflon": 0
+   },
+   "none": {
+    "Cotton Lamp wick": 0,
+    "Kapton": 1,
+    "Pyrell": 0,
+    "Silicone": 0,
+    "Teflon": 2
+   }
+  },
+  "confusion_fused_smoke": {
+   "Cotton Lamp wick": {
+    "Cotton Lamp wick": 5,
+    "Kapton": 1,
+    "Pyrell": 1,
+    "Silicone": 1,
+    "Teflon": 0
+   },
+   "Kapton": {
+    "Cotton Lamp wick": 1,
+    "Kapton": 8,
+    "Pyrell": 0,
+    "Silicone": 0,
+    "Teflon": 5
+   },
+   "Pyrell": {
+    "Cotton Lamp wick": 0,
+    "Kapton": 0,
+    "Pyrell": 4,
+    "Silicone": 1,
+    "Teflon": 0
+   },
+   "Silicone": {
+    "Cotton Lamp wick": 0,
+    "Kapton": 0,
+    "Pyrell": 2,
+    "Silicone": 7,
+    "Teflon": 0
+   },
+   "Teflon": {
+    "Cotton Lamp wick": 1,
+    "Kapton": 2,
+    "Pyrell": 0,
+    "Silicone": 0,
+    "Teflon": 2
+   }
+  }
+ }
+}

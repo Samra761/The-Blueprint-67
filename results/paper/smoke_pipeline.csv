@@ -1,0 +1,42 @@
+test_id,truth,pred_alarm_trained,alarm_s,n_train_windows
+58,Teflon,,130.0,2243
+59,Silicone,Silicone,134.0,2243
+60,Silicone,Silicone,133.0,2243
+61,Kapton,,129.0,2243
+62,Kapton,Cotton Lamp wick,23.0,2243
+64,Pyrell,Pyrell,133.0,2243
+65,Silicone,Silicone,132.0,2243
+66,Silicone,Silicone,131.0,2255
+67,Silicone,Cotton Lamp wick,98.0,2243
+68,Cotton Lamp wick,Teflon,227.0,2257
+69,Teflon,,103.0,2243
+70,Kapton,Pyrell,836.0,2258
+73,Kapton,Teflon,128.0,2243
+75,Kapton,Kapton,128.0,2243
+76,Pyrell,Silicone,135.0,2243
+77,Kapton,Kapton,127.0,2243
+78,Cotton Lamp wick,Pyrell,127.0,2243
+79,Teflon,Kapton,125.0,2243
+80,Cotton Lamp wick,Cotton Lamp wick,129.0,2243
+81,Teflon,Kapton,126.0,2243
+82,Cotton Lamp wick,Cotton Lamp wick,129.0,2243
+84,Pyrell,Pyrell,132.0,2243
+85,Kapton,Kapton,102.0,2243
+86,Silicone,Silicone,105.0,2243
+87,Pyrell,Silicone,78.0,2252
+89,Teflon,Kapton,65.0,2252
+91,Silicone,Pyrell,59.0,2261
+93,Kapton,Kapton,131.0,2243
+94,Kapton,Kapton,129.0,2243
+95,Pyrell,Pyrell,195.0,2243
+96,Cotton Lamp wick,Cotton Lamp wick,194.0,2243
+97,Pyrell,Pyrell,198.0,2243
+98,Cotton Lamp wick,Cotton Lamp wick,193.0,2243
+99,Silicone,Silicone,197.0,2243
+100,Teflon,Kapton,141.0,2243
+101,Kapton,Teflon,186.0,2243
+103,Silicone,Silicone,256.0,2243
+105,Teflon,Kapton,251.0,2243
+106,Cotton Lamp wick,Cotton Lamp wick,189.0,2243
+107,Pyrell,Cotton Lamp wick,191.0,2243
+108,Kapton,Kapton,190.0,2243

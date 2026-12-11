@@ -24,7 +24,10 @@ SERIES = [("iss", "ISS scatter alarm", "#000000", "o", "-"),
           ("ewma", "EWMA", "#c0392b", "D", "--"),
           ("ae", "Autoencoder", "#7b52ab", "P", ":")]
 
-plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.linewidth": 0.8})
+plt.rcParams.update({"font.family": "serif",
+                     "font.serif": ["Times New Roman", "Times", "Liberation Serif", "Nimbus Roman"],
+                     "mathtext.fontset": "stix", "font.size": 9, "axes.linewidth": 0.8,
+                     "pdf.fonttype": 42, "ps.fonttype": 42})   # Times-style text, TrueType embedding
 fig, axes = plt.subplots(2, 1, figsize=(3.5, 3.6), sharex=True)
 for key, label, col, mk, ls in SERIES:
     d = D[D.detector == key]

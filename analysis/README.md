@@ -19,6 +19,9 @@ Outputs go to `results/paper/`. Run from the repository root, in this order:
 | 6 | `python analysis/bootstrap.py` | bootstrap CIs on P90 latency and paired differences | 5 s |
 | 7 | `python analysis/make_tables.py` | `paper_numbers.json`: every table value, exact CIs, Holm-adjusted p | 5 s |
 | 8 | `python analysis/fig_tradeoff.py` | Fig. 1 (`fig_tradeoff.pdf`) | 5 s |
+| 9 | `python analysis/infold_far.py` | matched-false-alarm comparison with each detector's operating point chosen inside the training folds (inner 4-fold CV), incl. leave-one-channel-out; sign / Pratt tests; P90 bootstrap | 1 min |
+| 10 | `python analysis/smoke_pipeline.py` | fully smoke-only identifier trained on alarm-timed windows; per-material recall with Clopper–Pearson CIs (needs step 4 `loto` and step 5) | 2 min |
+| 11 | `python analysis/revision_numbers.py` | `revision_numbers.json`: revised Table II (exact sign tests, Holm), in-fold block, per-material recall | 5 s |
 | opt. | `python analysis/seeds.py` | RF accuracy for seeds 1–3 | 5 min |
 
 `python analysis/summarise_s1.py loto results/paper/stage1_simple.csv` prints a quick Stage 1 summary.
@@ -34,5 +37,10 @@ Intermediate pickles (`cache.pkl`, `gates_*.pkl`) are git-ignored and rebuilt by
   (scikit-learn `OneClassSVM`, `MLPRegressor`); their settings are listed in the paper,
   Section IV-A. The tuned variants select γ or the bottleneck width inside each outer fold.
 * Logistic regression and k-NN use a median imputer and `StandardScaler` (C = 1; Euclidean 5-NN).
+* Steps 9–11 were added in the v9 revision. With only ~0.6 h of clean air per inner fold, the
+  0.42-per-hour target in `infold_far.py` already requires zero inner false alarms, so the 0.42 and 0
+  targets select identical operating points; only the 0.42 rows are kept.
+* `smoke_pipeline.py` times each training test's windows from that test's own LOTO smoke-gate alarm.
+  That gate saw the held-out test's clean air (never its labels).
 * Verified with Python 3.13, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1.
   Steps 1–2 and the spot checks reproduce the main run (`results/chained_loto_*`) exactly.
