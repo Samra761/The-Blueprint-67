@@ -1,0 +1,83 @@
+test_id,truth,clf,features,pred_fused8,first_alarm_s,pred_first_tick,pred_smoke7,scheme
+58,Teflon,rf,all,Teflon,3.0,Kapton,,loso
+59,Silicone,rf,all,Silicone,3.0,Pyrell,Silicone,loso
+60,Silicone,rf,all,Silicone,5.0,Silicone,Silicone,loso
+58,Teflon,rf,smoke,Kapton,3.0,Cotton Lamp wick,,loso
+59,Silicone,rf,smoke,Silicone,3.0,Cotton Lamp wick,Silicone,loso
+60,Silicone,rf,smoke,Silicone,5.0,Silicone,Silicone,loso
+61,Kapton,rf,all,Kapton,2.0,Kapton,Kapton,loso
+62,Kapton,rf,all,Cotton Lamp wick,3.0,Pyrell,Cotton Lamp wick,loso
+61,Kapton,rf,smoke,Kapton,2.0,Kapton,Kapton,loso
+62,Kapton,rf,smoke,Cotton Lamp wick,3.0,Pyrell,Cotton Lamp wick,loso
+64,Pyrell,rf,all,Pyrell,3.0,Kapton,Pyrell,loso
+65,Silicone,rf,all,Silicone,3.0,Kapton,Silicone,loso
+66,Silicone,rf,all,Silicone,4.0,Kapton,Silicone,loso
+64,Pyrell,rf,smoke,Pyrell,3.0,Kapton,Pyrell,loso
+65,Silicone,rf,smoke,Silicone,3.0,Kapton,Silicone,loso
+66,Silicone,rf,smoke,Silicone,4.0,Kapton,Silicone,loso
+67,Silicone,rf,all,Pyrell,3.0,Pyrell,Pyrell,loso
+68,Cotton Lamp wick,rf,all,Teflon,2.0,Kapton,Pyrell,loso
+69,Teflon,rf,all,Teflon,4.0,Teflon,,loso
+70,Kapton,rf,all,Pyrell,3.0,Pyrell,Pyrell,loso
+67,Silicone,rf,smoke,Pyrell,3.0,Teflon,Pyrell,loso
+68,Cotton Lamp wick,rf,smoke,Teflon,2.0,Teflon,Pyrell,loso
+69,Teflon,rf,smoke,Teflon,4.0,Teflon,,loso
+70,Kapton,rf,smoke,Pyrell,3.0,Pyrell,Pyrell,loso
+73,Kapton,rf,all,Kapton,3.0,Silicone,Pyrell,loso
+75,Kapton,rf,all,Kapton,2.0,Kapton,Kapton,loso
+76,Pyrell,rf,all,Silicone,3.0,Pyrell,Silicone,loso
+77,Kapton,rf,all,Kapton,3.0,Kapton,Kapton,loso
+78,Cotton Lamp wick,rf,all,Kapton,3.0,Pyrell,Pyrell,loso
+79,Teflon,rf,all,Kapton,3.0,Silicone,Kapton,loso
+80,Cotton Lamp wick,rf,all,Pyrell,3.0,Kapton,Pyrell,loso
+81,Teflon,rf,all,Kapton,2.0,Kapton,Kapton,loso
+82,Cotton Lamp wick,rf,all,Pyrell,3.0,Kapton,Pyrell,loso
+73,Kapton,rf,smoke,Kapton,3.0,Silicone,Kapton,loso
+75,Kapton,rf,smoke,Kapton,2.0,Kapton,Kapton,loso
+76,Pyrell,rf,smoke,Silicone,3.0,Silicone,Silicone,loso
+77,Kapton,rf,smoke,Kapton,3.0,Kapton,Kapton,loso
+78,Cotton Lamp wick,rf,smoke,Kapton,3.0,Silicone,Kapton,loso
+79,Teflon,rf,smoke,Kapton,3.0,Silicone,Kapton,loso
+80,Cotton Lamp wick,rf,smoke,Pyrell,3.0,Silicone,Pyrell,loso
+81,Teflon,rf,smoke,Kapton,2.0,Teflon,Kapton,loso
+82,Cotton Lamp wick,rf,smoke,Pyrell,3.0,Teflon,Pyrell,loso
+84,Pyrell,rf,all,Pyrell,3.0,Silicone,Pyrell,loso
+85,Kapton,rf,all,Kapton,3.0,Kapton,Kapton,loso
+86,Silicone,rf,all,Silicone,3.0,Cotton Lamp wick,Silicone,loso
+87,Pyrell,rf,all,Pyrell,4.0,Silicone,Kapton,loso
+89,Teflon,rf,all,Teflon,3.0,Silicone,Teflon,loso
+84,Pyrell,rf,smoke,Pyrell,3.0,Silicone,Pyrell,loso
+85,Kapton,rf,smoke,Kapton,3.0,Kapton,Kapton,loso
+86,Silicone,rf,smoke,Silicone,3.0,Cotton Lamp wick,Silicone,loso
+87,Pyrell,rf,smoke,Silicone,4.0,Silicone,Silicone,loso
+89,Teflon,rf,smoke,Teflon,3.0,Silicone,Kapton,loso
+91,Silicone,rf,all,Silicone,3.0,Kapton,Pyrell,loso
+93,Kapton,rf,all,Kapton,2.0,Kapton,Kapton,loso
+94,Kapton,rf,all,Kapton,3.0,Pyrell,Kapton,loso
+95,Pyrell,rf,all,Pyrell,5.0,Kapton,Pyrell,loso
+96,Cotton Lamp wick,rf,all,Cotton Lamp wick,5.0,Kapton,Cotton Lamp wick,loso
+91,Silicone,rf,smoke,Pyrell,3.0,Kapton,Pyrell,loso
+93,Kapton,rf,smoke,Kapton,2.0,Teflon,Teflon,loso
+94,Kapton,rf,smoke,Kapton,3.0,Pyrell,Kapton,loso
+95,Pyrell,rf,smoke,Pyrell,5.0,Pyrell,Pyrell,loso
+96,Cotton Lamp wick,rf,smoke,Cotton Lamp wick,5.0,Teflon,Cotton Lamp wick,loso
+97,Pyrell,rf,all,Pyrell,4.0,Cotton Lamp wick,Pyrell,loso
+98,Cotton Lamp wick,rf,all,Cotton Lamp wick,5.0,Pyrell,Cotton Lamp wick,loso
+99,Silicone,rf,all,Silicone,6.0,Kapton,Silicone,loso
+100,Teflon,rf,all,Teflon,4.0,Pyrell,Teflon,loso
+101,Kapton,rf,all,Kapton,4.0,Kapton,Kapton,loso
+97,Pyrell,rf,smoke,Pyrell,4.0,Cotton Lamp wick,Pyrell,loso
+98,Cotton Lamp wick,rf,smoke,Cotton Lamp wick,5.0,Pyrell,Cotton Lamp wick,loso
+99,Silicone,rf,smoke,Silicone,6.0,Cotton Lamp wick,Silicone,loso
+100,Teflon,rf,smoke,Teflon,4.0,Teflon,Teflon,loso
+101,Kapton,rf,smoke,Kapton,4.0,Kapton,Kapton,loso
+103,Silicone,rf,all,Silicone,6.0,Kapton,Pyrell,loso
+105,Teflon,rf,all,Teflon,3.0,Kapton,Kapton,loso
+106,Cotton Lamp wick,rf,all,Cotton Lamp wick,5.0,Kapton,Cotton Lamp wick,loso
+107,Pyrell,rf,all,Cotton Lamp wick,4.0,Kapton,Cotton Lamp wick,loso
+108,Kapton,rf,all,Kapton,4.0,Kapton,Kapton,loso
+103,Silicone,rf,smoke,Silicone,6.0,Kapton,Pyrell,loso
+105,Teflon,rf,smoke,Teflon,3.0,Teflon,Teflon,loso
+106,Cotton Lamp wick,rf,smoke,Cotton Lamp wick,5.0,Kapton,Cotton Lamp wick,loso
+107,Pyrell,rf,smoke,Cotton Lamp wick,4.0,Teflon,Cotton Lamp wick,loso
+108,Kapton,rf,smoke,Cotton Lamp wick,4.0,Kapton,Kapton,loso

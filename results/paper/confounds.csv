@@ -1,0 +1,124 @@
+control,test_id,truth,pred
+setpoint_1nn,58,Teflon,Teflon
+setpoint_1nn,59,Silicone,Silicone
+setpoint_1nn,60,Silicone,Silicone
+setpoint_1nn,61,Kapton,Kapton
+setpoint_1nn,62,Kapton,Kapton
+setpoint_1nn,64,Pyrell,Pyrell
+setpoint_1nn,65,Silicone,Silicone
+setpoint_1nn,66,Silicone,Silicone
+setpoint_1nn,67,Silicone,Silicone
+setpoint_1nn,68,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,69,Teflon,Teflon
+setpoint_1nn,70,Kapton,Kapton
+setpoint_1nn,73,Kapton,Kapton
+setpoint_1nn,75,Kapton,Kapton
+setpoint_1nn,76,Pyrell,Pyrell
+setpoint_1nn,77,Kapton,Kapton
+setpoint_1nn,78,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,79,Teflon,Teflon
+setpoint_1nn,80,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,81,Teflon,Teflon
+setpoint_1nn,82,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,84,Pyrell,Pyrell
+setpoint_1nn,85,Kapton,Kapton
+setpoint_1nn,86,Silicone,Silicone
+setpoint_1nn,87,Pyrell,Pyrell
+setpoint_1nn,89,Teflon,Teflon
+setpoint_1nn,91,Silicone,Silicone
+setpoint_1nn,93,Kapton,Kapton
+setpoint_1nn,94,Kapton,Teflon
+setpoint_1nn,95,Pyrell,Pyrell
+setpoint_1nn,96,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,97,Pyrell,Pyrell
+setpoint_1nn,98,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,99,Silicone,Silicone
+setpoint_1nn,100,Teflon,Teflon
+setpoint_1nn,101,Kapton,Kapton
+setpoint_1nn,103,Silicone,Silicone
+setpoint_1nn,105,Teflon,Teflon
+setpoint_1nn,106,Cotton Lamp wick,Cotton Lamp wick
+setpoint_1nn,107,Pyrell,Pyrell
+setpoint_1nn,108,Kapton,Kapton
+presmoke_tc,58,Teflon,Kapton
+presmoke_tc,59,Silicone,Silicone
+presmoke_tc,60,Silicone,Pyrell
+presmoke_tc,61,Kapton,Silicone
+presmoke_tc,62,Kapton,Kapton
+presmoke_tc,64,Pyrell,Pyrell
+presmoke_tc,65,Silicone,Silicone
+presmoke_tc,66,Silicone,Kapton
+presmoke_tc,67,Silicone,Cotton Lamp wick
+presmoke_tc,68,Cotton Lamp wick,Cotton Lamp wick
+presmoke_tc,69,Teflon,Kapton
+presmoke_tc,70,Kapton,Kapton
+presmoke_tc,73,Kapton,Kapton
+presmoke_tc,75,Kapton,Teflon
+presmoke_tc,76,Pyrell,Teflon
+presmoke_tc,77,Kapton,Kapton
+presmoke_tc,78,Cotton Lamp wick,Cotton Lamp wick
+presmoke_tc,79,Teflon,Kapton
+presmoke_tc,80,Cotton Lamp wick,Silicone
+presmoke_tc,81,Teflon,Kapton
+presmoke_tc,82,Cotton Lamp wick,Cotton Lamp wick
+presmoke_tc,84,Pyrell,Pyrell
+presmoke_tc,85,Kapton,Silicone
+presmoke_tc,86,Silicone,Silicone
+presmoke_tc,87,Pyrell,Pyrell
+presmoke_tc,89,Teflon,Kapton
+presmoke_tc,91,Silicone,Kapton
+presmoke_tc,93,Kapton,Teflon
+presmoke_tc,94,Kapton,Teflon
+presmoke_tc,95,Pyrell,Pyrell
+presmoke_tc,96,Cotton Lamp wick,Cotton Lamp wick
+presmoke_tc,97,Pyrell,Silicone
+presmoke_tc,98,Cotton Lamp wick,Cotton Lamp wick
+presmoke_tc,99,Silicone,Pyrell
+presmoke_tc,100,Teflon,Pyrell
+presmoke_tc,101,Kapton,Teflon
+presmoke_tc,103,Silicone,Pyrell
+presmoke_tc,105,Teflon,Pyrell
+presmoke_tc,106,Cotton Lamp wick,Pyrell
+presmoke_tc,107,Pyrell,Cotton Lamp wick
+presmoke_tc,108,Kapton,Cotton Lamp wick
+presmoke_smoke,58,Teflon,Kapton
+presmoke_smoke,59,Silicone,Pyrell
+presmoke_smoke,60,Silicone,Teflon
+presmoke_smoke,61,Kapton,Kapton
+presmoke_smoke,62,Kapton,Silicone
+presmoke_smoke,64,Pyrell,Kapton
+presmoke_smoke,65,Silicone,Kapton
+presmoke_smoke,66,Silicone,Kapton
+presmoke_smoke,67,Silicone,Cotton Lamp wick
+presmoke_smoke,68,Cotton Lamp wick,Silicone
+presmoke_smoke,69,Teflon,Teflon
+presmoke_smoke,70,Kapton,Pyrell
+presmoke_smoke,73,Kapton,Silicone
+presmoke_smoke,75,Kapton,Silicone
+presmoke_smoke,76,Pyrell,Pyrell
+presmoke_smoke,77,Kapton,Kapton
+presmoke_smoke,78,Cotton Lamp wick,Pyrell
+presmoke_smoke,79,Teflon,Silicone
+presmoke_smoke,80,Cotton Lamp wick,Silicone
+presmoke_smoke,81,Teflon,Kapton
+presmoke_smoke,82,Cotton Lamp wick,Teflon
+presmoke_smoke,84,Pyrell,Kapton
+presmoke_smoke,85,Kapton,Kapton
+presmoke_smoke,86,Silicone,Kapton
+presmoke_smoke,87,Pyrell,Cotton Lamp wick
+presmoke_smoke,89,Teflon,Kapton
+presmoke_smoke,91,Silicone,Silicone
+presmoke_smoke,93,Kapton,Teflon
+presmoke_smoke,94,Kapton,Pyrell
+presmoke_smoke,95,Pyrell,Kapton
+presmoke_smoke,96,Cotton Lamp wick,Kapton
+presmoke_smoke,97,Pyrell,Silicone
+presmoke_smoke,98,Cotton Lamp wick,Silicone
+presmoke_smoke,99,Silicone,Pyrell
+presmoke_smoke,100,Teflon,Cotton Lamp wick
+presmoke_smoke,101,Kapton,Kapton
+presmoke_smoke,103,Silicone,Silicone
+presmoke_smoke,105,Teflon,Cotton Lamp wick
+presmoke_smoke,106,Cotton Lamp wick,Teflon
+presmoke_smoke,107,Pyrell,Pyrell
+presmoke_smoke,108,Kapton,Kapton

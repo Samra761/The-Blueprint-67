@@ -1,0 +1,7 @@
+Fused 8 forests (paper)                    det 41/41 med 3 p90 5 FA 5 = 2.11/h [0.69,4.93] beatsISS 41
+Forest, plume_t only                       det 41/41 med 3 p90 5 FA 0 = 0.00/h [0.00,1.56] beatsISS 41
+Threshold, plume_t only                    det 41/41 med 3 p90 5 FA 3 = 1.27/h [0.26,3.70] beatsISS 41
+Fused 7 smoke forests                      det 41/41 med 131 p90 198 FA 6 = 2.53/h [0.93,5.51] beatsISS 29
+Threshold, 7 smoke channels                det 41/41 med 132 p90 200 FA 5 = 2.11/h [0.69,4.93] beatsISS 30
+ISS scatter alarm                          det 41/41 med 133 p90 250 FA 1 = 0.42/h [0.01,2.35] beatsISS 0
+Hybrid: smoke forests OR plume threshold   det 41/41 med 3 p90 5 FA 9 = 3.80/h [1.74,7.21] beatsISS 41
