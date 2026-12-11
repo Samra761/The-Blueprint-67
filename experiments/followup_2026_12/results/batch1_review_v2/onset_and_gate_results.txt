@@ -1,0 +1,10 @@
+temp gate latched, all     rf    first 11 | to+60 11 | to+120 10 | to+300 25 | to+600 30 | alarm steady 31
+temp gate latched, all     rfon  first 9 | to+60 11 | to+120 10 | to+300 26 | to+600 30 | alarm steady 30
+temp gate latched, no T    rf    first 11 | to+60 11 | to+120 10 | to+300 21 | to+600 27 | alarm steady 25
+temp gate latched, no T    rfon  first 10 | to+60 9 | to+120 10 | to+300 21 | to+600 27 | alarm steady 25
+paper fused gate, all      rf    first 12 | to+60 11 | to+120 11 | to+300 24 | to+600 29 | alarm steady 33
+paper fused gate, all      rfon  first 10 | to+60 12 | to+120 11 | to+300 24 | to+600 28 | alarm steady 33
+smoke-only latched         rf    first 15 | to+60 21 | to+120 21 | to+300 23 | to+600 25 | alarm steady 25
+smoke-only latched         rfon  first 17 | to+60 20 | to+120 22 | to+300 22 | to+600 25 | alarm steady 24
+all steady by seed [30, 31, 30, 30] first 10 to+300 24 F1 0.725 preheat 1
+noT steady by seed [24, 24, 24, 24] first 11 to+300 20 F1 0.578 preheat 1

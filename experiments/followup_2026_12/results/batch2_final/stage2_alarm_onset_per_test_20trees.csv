@@ -1,0 +1,247 @@
+held_test,policy,train_mode,zone,alarm_time_rel_heater_s,n_eval_windows,truth,prediction,correct
+58,psi101,heater_aligned_train,onset_0_120,3.0,12,Teflon,Kapton,False
+58,psi101,alarm_onset_train,onset_0_120,3.0,12,Teflon,Kapton,False
+58,psi101,heater_aligned_train,later_120_600,3.0,48,Teflon,Kapton,False
+58,psi101,alarm_onset_train,later_120_600,3.0,48,Teflon,Teflon,True
+58,psi101,heater_aligned_train,all_0_600,3.0,60,Teflon,Kapton,False
+58,psi101,alarm_onset_train,all_0_600,3.0,60,Teflon,Kapton,False
+59,psi101,heater_aligned_train,onset_0_120,3.0,12,Silicone,Kapton,False
+59,psi101,alarm_onset_train,onset_0_120,3.0,12,Silicone,Cotton Lamp wick,False
+59,psi101,heater_aligned_train,later_120_600,3.0,48,Silicone,Silicone,True
+59,psi101,alarm_onset_train,later_120_600,3.0,48,Silicone,Silicone,True
+59,psi101,heater_aligned_train,all_0_600,3.0,60,Silicone,Silicone,True
+59,psi101,alarm_onset_train,all_0_600,3.0,60,Silicone,Silicone,True
+60,psi101,heater_aligned_train,onset_0_120,5.0,12,Silicone,Silicone,True
+60,psi101,alarm_onset_train,onset_0_120,5.0,12,Silicone,Silicone,True
+60,psi101,heater_aligned_train,later_120_600,5.0,48,Silicone,Silicone,True
+60,psi101,alarm_onset_train,later_120_600,5.0,48,Silicone,Silicone,True
+60,psi101,heater_aligned_train,all_0_600,5.0,60,Silicone,Silicone,True
+60,psi101,alarm_onset_train,all_0_600,5.0,60,Silicone,Silicone,True
+61,psi101,heater_aligned_train,onset_0_120,2.0,12,Kapton,Kapton,True
+61,psi101,alarm_onset_train,onset_0_120,2.0,12,Kapton,Pyrell,False
+61,psi101,heater_aligned_train,later_120_600,2.0,48,Kapton,Kapton,True
+61,psi101,alarm_onset_train,later_120_600,2.0,48,Kapton,Kapton,True
+61,psi101,heater_aligned_train,all_0_600,2.0,60,Kapton,Kapton,True
+61,psi101,alarm_onset_train,all_0_600,2.0,60,Kapton,Kapton,True
+62,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Pyrell,False
+62,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Silicone,False
+62,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Cotton Lamp wick,False
+62,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Cotton Lamp wick,False
+62,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Cotton Lamp wick,False
+62,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Cotton Lamp wick,False
+64,psi101,heater_aligned_train,onset_0_120,3.0,12,Pyrell,Silicone,False
+64,psi101,alarm_onset_train,onset_0_120,3.0,12,Pyrell,Silicone,False
+64,psi101,heater_aligned_train,later_120_600,3.0,48,Pyrell,Pyrell,True
+64,psi101,alarm_onset_train,later_120_600,3.0,48,Pyrell,Pyrell,True
+64,psi101,heater_aligned_train,all_0_600,3.0,60,Pyrell,Pyrell,True
+64,psi101,alarm_onset_train,all_0_600,3.0,60,Pyrell,Pyrell,True
+65,psi101,heater_aligned_train,onset_0_120,3.0,12,Silicone,Kapton,False
+65,psi101,alarm_onset_train,onset_0_120,3.0,12,Silicone,Kapton,False
+65,psi101,heater_aligned_train,later_120_600,3.0,48,Silicone,Silicone,True
+65,psi101,alarm_onset_train,later_120_600,3.0,48,Silicone,Silicone,True
+65,psi101,heater_aligned_train,all_0_600,3.0,60,Silicone,Silicone,True
+65,psi101,alarm_onset_train,all_0_600,3.0,60,Silicone,Silicone,True
+66,psi101,heater_aligned_train,onset_0_120,4.0,12,Silicone,Silicone,True
+66,psi101,alarm_onset_train,onset_0_120,4.0,12,Silicone,Silicone,True
+66,psi101,heater_aligned_train,later_120_600,4.0,36,Silicone,Silicone,True
+66,psi101,alarm_onset_train,later_120_600,4.0,36,Silicone,Silicone,True
+66,psi101,heater_aligned_train,all_0_600,4.0,48,Silicone,Silicone,True
+66,psi101,alarm_onset_train,all_0_600,4.0,48,Silicone,Silicone,True
+67,psi101,heater_aligned_train,onset_0_120,3.0,12,Silicone,Cotton Lamp wick,False
+67,psi101,alarm_onset_train,onset_0_120,3.0,12,Silicone,Cotton Lamp wick,False
+67,psi101,heater_aligned_train,later_120_600,3.0,48,Silicone,Cotton Lamp wick,False
+67,psi101,alarm_onset_train,later_120_600,3.0,48,Silicone,Cotton Lamp wick,False
+67,psi101,heater_aligned_train,all_0_600,3.0,60,Silicone,Cotton Lamp wick,False
+67,psi101,alarm_onset_train,all_0_600,3.0,60,Silicone,Cotton Lamp wick,False
+68,psi101,heater_aligned_train,onset_0_120,2.0,12,Cotton Lamp wick,Teflon,False
+68,psi101,alarm_onset_train,onset_0_120,2.0,12,Cotton Lamp wick,Teflon,False
+68,psi101,heater_aligned_train,later_120_600,2.0,43,Cotton Lamp wick,Teflon,False
+68,psi101,alarm_onset_train,later_120_600,2.0,43,Cotton Lamp wick,Teflon,False
+68,psi101,heater_aligned_train,all_0_600,2.0,55,Cotton Lamp wick,Teflon,False
+68,psi101,alarm_onset_train,all_0_600,2.0,55,Cotton Lamp wick,Teflon,False
+69,psi101,heater_aligned_train,onset_0_120,4.0,12,Teflon,Kapton,False
+69,psi101,alarm_onset_train,onset_0_120,4.0,12,Teflon,Kapton,False
+69,psi101,heater_aligned_train,later_120_600,4.0,48,Teflon,Teflon,True
+69,psi101,alarm_onset_train,later_120_600,4.0,48,Teflon,Cotton Lamp wick,False
+69,psi101,heater_aligned_train,all_0_600,4.0,60,Teflon,Teflon,True
+69,psi101,alarm_onset_train,all_0_600,4.0,60,Teflon,Cotton Lamp wick,False
+70,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Teflon,False
+70,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Teflon,False
+70,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Teflon,False
+70,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Teflon,False
+70,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Teflon,False
+70,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Teflon,False
+73,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Teflon,False
+73,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Teflon,False
+73,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Kapton,True
+73,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Kapton,True
+73,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Kapton,True
+73,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Kapton,True
+75,psi101,heater_aligned_train,onset_0_120,2.0,12,Kapton,Kapton,True
+75,psi101,alarm_onset_train,onset_0_120,2.0,12,Kapton,Kapton,True
+75,psi101,heater_aligned_train,later_120_600,2.0,48,Kapton,Kapton,True
+75,psi101,alarm_onset_train,later_120_600,2.0,48,Kapton,Kapton,True
+75,psi101,heater_aligned_train,all_0_600,2.0,60,Kapton,Kapton,True
+75,psi101,alarm_onset_train,all_0_600,2.0,60,Kapton,Kapton,True
+76,psi101,heater_aligned_train,onset_0_120,3.0,12,Pyrell,Silicone,False
+76,psi101,alarm_onset_train,onset_0_120,3.0,12,Pyrell,Silicone,False
+76,psi101,heater_aligned_train,later_120_600,3.0,48,Pyrell,Silicone,False
+76,psi101,alarm_onset_train,later_120_600,3.0,48,Pyrell,Silicone,False
+76,psi101,heater_aligned_train,all_0_600,3.0,60,Pyrell,Silicone,False
+76,psi101,alarm_onset_train,all_0_600,3.0,60,Pyrell,Silicone,False
+77,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Kapton,True
+77,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Kapton,True
+77,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Kapton,True
+77,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Kapton,True
+77,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Kapton,True
+77,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Kapton,True
+78,psi101,heater_aligned_train,onset_0_120,3.0,12,Cotton Lamp wick,Silicone,False
+78,psi101,alarm_onset_train,onset_0_120,3.0,12,Cotton Lamp wick,Silicone,False
+78,psi101,heater_aligned_train,later_120_600,3.0,48,Cotton Lamp wick,Kapton,False
+78,psi101,alarm_onset_train,later_120_600,3.0,48,Cotton Lamp wick,Kapton,False
+78,psi101,heater_aligned_train,all_0_600,3.0,60,Cotton Lamp wick,Kapton,False
+78,psi101,alarm_onset_train,all_0_600,3.0,60,Cotton Lamp wick,Kapton,False
+79,psi101,heater_aligned_train,onset_0_120,3.0,12,Teflon,Silicone,False
+79,psi101,alarm_onset_train,onset_0_120,3.0,12,Teflon,Silicone,False
+79,psi101,heater_aligned_train,later_120_600,3.0,48,Teflon,Teflon,True
+79,psi101,alarm_onset_train,later_120_600,3.0,48,Teflon,Teflon,True
+79,psi101,heater_aligned_train,all_0_600,3.0,60,Teflon,Teflon,True
+79,psi101,alarm_onset_train,all_0_600,3.0,60,Teflon,Teflon,True
+80,psi101,heater_aligned_train,onset_0_120,3.0,12,Cotton Lamp wick,Cotton Lamp wick,True
+80,psi101,alarm_onset_train,onset_0_120,3.0,12,Cotton Lamp wick,Cotton Lamp wick,True
+80,psi101,heater_aligned_train,later_120_600,3.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+80,psi101,alarm_onset_train,later_120_600,3.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+80,psi101,heater_aligned_train,all_0_600,3.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+80,psi101,alarm_onset_train,all_0_600,3.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+81,psi101,heater_aligned_train,onset_0_120,2.0,12,Teflon,Teflon,True
+81,psi101,alarm_onset_train,onset_0_120,2.0,12,Teflon,Teflon,True
+81,psi101,heater_aligned_train,later_120_600,2.0,48,Teflon,Teflon,True
+81,psi101,alarm_onset_train,later_120_600,2.0,48,Teflon,Kapton,False
+81,psi101,heater_aligned_train,all_0_600,2.0,60,Teflon,Teflon,True
+81,psi101,alarm_onset_train,all_0_600,2.0,60,Teflon,Teflon,True
+82,psi101,heater_aligned_train,onset_0_120,3.0,12,Cotton Lamp wick,Cotton Lamp wick,True
+82,psi101,alarm_onset_train,onset_0_120,3.0,12,Cotton Lamp wick,Cotton Lamp wick,True
+82,psi101,heater_aligned_train,later_120_600,3.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+82,psi101,alarm_onset_train,later_120_600,3.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+82,psi101,heater_aligned_train,all_0_600,3.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+82,psi101,alarm_onset_train,all_0_600,3.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+84,psi101,heater_aligned_train,onset_0_120,3.0,12,Pyrell,Pyrell,True
+84,psi101,alarm_onset_train,onset_0_120,3.0,12,Pyrell,Silicone,False
+84,psi101,heater_aligned_train,later_120_600,3.0,48,Pyrell,Pyrell,True
+84,psi101,alarm_onset_train,later_120_600,3.0,48,Pyrell,Pyrell,True
+84,psi101,heater_aligned_train,all_0_600,3.0,60,Pyrell,Pyrell,True
+84,psi101,alarm_onset_train,all_0_600,3.0,60,Pyrell,Pyrell,True
+85,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Kapton,True
+85,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Kapton,True
+85,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Kapton,True
+85,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Kapton,True
+85,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Kapton,True
+85,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Kapton,True
+86,psi101,heater_aligned_train,onset_0_120,3.0,12,Silicone,Kapton,False
+86,psi101,alarm_onset_train,onset_0_120,3.0,12,Silicone,Silicone,True
+86,psi101,heater_aligned_train,later_120_600,3.0,48,Silicone,Silicone,True
+86,psi101,alarm_onset_train,later_120_600,3.0,48,Silicone,Silicone,True
+86,psi101,heater_aligned_train,all_0_600,3.0,60,Silicone,Silicone,True
+86,psi101,alarm_onset_train,all_0_600,3.0,60,Silicone,Silicone,True
+87,psi101,heater_aligned_train,onset_0_120,4.0,12,Pyrell,Teflon,False
+87,psi101,alarm_onset_train,onset_0_120,4.0,12,Pyrell,Teflon,False
+87,psi101,heater_aligned_train,later_120_600,4.0,44,Pyrell,Kapton,False
+87,psi101,alarm_onset_train,later_120_600,4.0,44,Pyrell,Kapton,False
+87,psi101,heater_aligned_train,all_0_600,4.0,56,Pyrell,Kapton,False
+87,psi101,alarm_onset_train,all_0_600,4.0,56,Pyrell,Kapton,False
+89,psi101,heater_aligned_train,onset_0_120,3.0,12,Teflon,Pyrell,False
+89,psi101,alarm_onset_train,onset_0_120,3.0,12,Teflon,Pyrell,False
+89,psi101,heater_aligned_train,later_120_600,3.0,43,Teflon,Teflon,True
+89,psi101,alarm_onset_train,later_120_600,3.0,43,Teflon,Teflon,True
+89,psi101,heater_aligned_train,all_0_600,3.0,55,Teflon,Teflon,True
+89,psi101,alarm_onset_train,all_0_600,3.0,55,Teflon,Teflon,True
+91,psi101,heater_aligned_train,onset_0_120,3.0,12,Silicone,Teflon,False
+91,psi101,alarm_onset_train,onset_0_120,3.0,12,Silicone,Pyrell,False
+91,psi101,heater_aligned_train,later_120_600,3.0,34,Silicone,Pyrell,False
+91,psi101,alarm_onset_train,later_120_600,3.0,34,Silicone,Silicone,True
+91,psi101,heater_aligned_train,all_0_600,3.0,46,Silicone,Pyrell,False
+91,psi101,alarm_onset_train,all_0_600,3.0,46,Silicone,Pyrell,False
+93,psi101,heater_aligned_train,onset_0_120,2.0,12,Kapton,Teflon,False
+93,psi101,alarm_onset_train,onset_0_120,2.0,12,Kapton,Teflon,False
+93,psi101,heater_aligned_train,later_120_600,2.0,48,Kapton,Kapton,True
+93,psi101,alarm_onset_train,later_120_600,2.0,48,Kapton,Kapton,True
+93,psi101,heater_aligned_train,all_0_600,2.0,60,Kapton,Kapton,True
+93,psi101,alarm_onset_train,all_0_600,2.0,60,Kapton,Kapton,True
+94,psi101,heater_aligned_train,onset_0_120,3.0,12,Kapton,Kapton,True
+94,psi101,alarm_onset_train,onset_0_120,3.0,12,Kapton,Pyrell,False
+94,psi101,heater_aligned_train,later_120_600,3.0,48,Kapton,Kapton,True
+94,psi101,alarm_onset_train,later_120_600,3.0,48,Kapton,Kapton,True
+94,psi101,heater_aligned_train,all_0_600,3.0,60,Kapton,Kapton,True
+94,psi101,alarm_onset_train,all_0_600,3.0,60,Kapton,Kapton,True
+95,psi101,heater_aligned_train,onset_0_120,5.0,12,Pyrell,Cotton Lamp wick,False
+95,psi101,alarm_onset_train,onset_0_120,5.0,12,Pyrell,Cotton Lamp wick,False
+95,psi101,heater_aligned_train,later_120_600,5.0,48,Pyrell,Pyrell,True
+95,psi101,alarm_onset_train,later_120_600,5.0,48,Pyrell,Pyrell,True
+95,psi101,heater_aligned_train,all_0_600,5.0,60,Pyrell,Pyrell,True
+95,psi101,alarm_onset_train,all_0_600,5.0,60,Pyrell,Pyrell,True
+96,psi101,heater_aligned_train,onset_0_120,5.0,12,Cotton Lamp wick,Pyrell,False
+96,psi101,alarm_onset_train,onset_0_120,5.0,12,Cotton Lamp wick,Pyrell,False
+96,psi101,heater_aligned_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+96,psi101,alarm_onset_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+96,psi101,heater_aligned_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+96,psi101,alarm_onset_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+97,psi101,heater_aligned_train,onset_0_120,4.0,12,Pyrell,Cotton Lamp wick,False
+97,psi101,alarm_onset_train,onset_0_120,4.0,12,Pyrell,Cotton Lamp wick,False
+97,psi101,heater_aligned_train,later_120_600,4.0,48,Pyrell,Pyrell,True
+97,psi101,alarm_onset_train,later_120_600,4.0,48,Pyrell,Pyrell,True
+97,psi101,heater_aligned_train,all_0_600,4.0,60,Pyrell,Pyrell,True
+97,psi101,alarm_onset_train,all_0_600,4.0,60,Pyrell,Pyrell,True
+98,psi101,heater_aligned_train,onset_0_120,5.0,12,Cotton Lamp wick,Pyrell,False
+98,psi101,alarm_onset_train,onset_0_120,5.0,12,Cotton Lamp wick,Pyrell,False
+98,psi101,heater_aligned_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+98,psi101,alarm_onset_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+98,psi101,heater_aligned_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+98,psi101,alarm_onset_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+99,psi101,heater_aligned_train,onset_0_120,6.0,12,Silicone,Silicone,True
+99,psi101,alarm_onset_train,onset_0_120,6.0,12,Silicone,Silicone,True
+99,psi101,heater_aligned_train,later_120_600,6.0,48,Silicone,Silicone,True
+99,psi101,alarm_onset_train,later_120_600,6.0,48,Silicone,Silicone,True
+99,psi101,heater_aligned_train,all_0_600,6.0,60,Silicone,Silicone,True
+99,psi101,alarm_onset_train,all_0_600,6.0,60,Silicone,Silicone,True
+100,psi101,heater_aligned_train,onset_0_120,4.0,12,Teflon,Teflon,True
+100,psi101,alarm_onset_train,onset_0_120,4.0,12,Teflon,Cotton Lamp wick,False
+100,psi101,heater_aligned_train,later_120_600,4.0,48,Teflon,Teflon,True
+100,psi101,alarm_onset_train,later_120_600,4.0,48,Teflon,Teflon,True
+100,psi101,heater_aligned_train,all_0_600,4.0,60,Teflon,Teflon,True
+100,psi101,alarm_onset_train,all_0_600,4.0,60,Teflon,Teflon,True
+101,psi101,heater_aligned_train,onset_0_120,4.0,12,Kapton,Kapton,True
+101,psi101,alarm_onset_train,onset_0_120,4.0,12,Kapton,Kapton,True
+101,psi101,heater_aligned_train,later_120_600,4.0,48,Kapton,Kapton,True
+101,psi101,alarm_onset_train,later_120_600,4.0,48,Kapton,Kapton,True
+101,psi101,heater_aligned_train,all_0_600,4.0,60,Kapton,Kapton,True
+101,psi101,alarm_onset_train,all_0_600,4.0,60,Kapton,Kapton,True
+103,psi101,heater_aligned_train,onset_0_120,6.0,12,Silicone,Silicone,True
+103,psi101,alarm_onset_train,onset_0_120,6.0,12,Silicone,Silicone,True
+103,psi101,heater_aligned_train,later_120_600,6.0,48,Silicone,Silicone,True
+103,psi101,alarm_onset_train,later_120_600,6.0,48,Silicone,Silicone,True
+103,psi101,heater_aligned_train,all_0_600,6.0,60,Silicone,Silicone,True
+103,psi101,alarm_onset_train,all_0_600,6.0,60,Silicone,Silicone,True
+105,psi101,heater_aligned_train,onset_0_120,3.0,12,Teflon,Cotton Lamp wick,False
+105,psi101,alarm_onset_train,onset_0_120,3.0,12,Teflon,Cotton Lamp wick,False
+105,psi101,heater_aligned_train,later_120_600,3.0,48,Teflon,Teflon,True
+105,psi101,alarm_onset_train,later_120_600,3.0,48,Teflon,Teflon,True
+105,psi101,heater_aligned_train,all_0_600,3.0,60,Teflon,Teflon,True
+105,psi101,alarm_onset_train,all_0_600,3.0,60,Teflon,Teflon,True
+106,psi101,heater_aligned_train,onset_0_120,5.0,12,Cotton Lamp wick,Teflon,False
+106,psi101,alarm_onset_train,onset_0_120,5.0,12,Cotton Lamp wick,Teflon,False
+106,psi101,heater_aligned_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+106,psi101,alarm_onset_train,later_120_600,5.0,48,Cotton Lamp wick,Cotton Lamp wick,True
+106,psi101,heater_aligned_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+106,psi101,alarm_onset_train,all_0_600,5.0,60,Cotton Lamp wick,Cotton Lamp wick,True
+107,psi101,heater_aligned_train,onset_0_120,4.0,12,Pyrell,Kapton,False
+107,psi101,alarm_onset_train,onset_0_120,4.0,12,Pyrell,Kapton,False
+107,psi101,heater_aligned_train,later_120_600,4.0,48,Pyrell,Cotton Lamp wick,False
+107,psi101,alarm_onset_train,later_120_600,4.0,48,Pyrell,Cotton Lamp wick,False
+107,psi101,heater_aligned_train,all_0_600,4.0,60,Pyrell,Cotton Lamp wick,False
+107,psi101,alarm_onset_train,all_0_600,4.0,60,Pyrell,Cotton Lamp wick,False
+108,psi101,heater_aligned_train,onset_0_120,4.0,12,Kapton,Kapton,True
+108,psi101,alarm_onset_train,onset_0_120,4.0,12,Kapton,Kapton,True
+108,psi101,heater_aligned_train,later_120_600,4.0,48,Kapton,Kapton,True
+108,psi101,alarm_onset_train,later_120_600,4.0,48,Kapton,Kapton,True
+108,psi101,heater_aligned_train,all_0_600,4.0,60,Kapton,Kapton,True
+108,psi101,alarm_onset_train,all_0_600,4.0,60,Kapton,Kapton,True

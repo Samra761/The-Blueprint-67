@@ -1,0 +1,56 @@
+[
+  {
+    "policy": "psi101",
+    "train_mode": "alarm_onset_train",
+    "zone": "all_0_600",
+    "n": 41,
+    "correct": 30,
+    "accuracy": 0.7317073170731707,
+    "macro_f1": 0.7224180976738521
+  },
+  {
+    "policy": "psi101",
+    "train_mode": "alarm_onset_train",
+    "zone": "later_120_600",
+    "n": 41,
+    "correct": 31,
+    "accuracy": 0.7560975609756098,
+    "macro_f1": 0.7476112052199009
+  },
+  {
+    "policy": "psi101",
+    "train_mode": "alarm_onset_train",
+    "zone": "onset_0_120",
+    "n": 41,
+    "correct": 13,
+    "accuracy": 0.3170731707317073,
+    "macro_f1": 0.2819047619047619
+  },
+  {
+    "policy": "psi101",
+    "train_mode": "heater_aligned_train",
+    "zone": "all_0_600",
+    "n": 41,
+    "correct": 31,
+    "accuracy": 0.7560975609756098,
+    "macro_f1": 0.7478942881500427
+  },
+  {
+    "policy": "psi101",
+    "train_mode": "heater_aligned_train",
+    "zone": "later_120_600",
+    "n": 41,
+    "correct": 31,
+    "accuracy": 0.7560975609756098,
+    "macro_f1": 0.7478942881500427
+  },
+  {
+    "policy": "psi101",
+    "train_mode": "heater_aligned_train",
+    "zone": "onset_0_120",
+    "n": 41,
+    "correct": 16,
+    "accuracy": 0.3902439024390244,
+    "macro_f1": 0.355656108597285
+  }
+]
