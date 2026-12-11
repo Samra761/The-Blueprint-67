@@ -1,0 +1,25 @@
+\begin{table}[t]
+\caption{Steady-State Material Identification Under the Fused Gate (psi101 Labels, $N = 3$, Seed 0)}
+\label{tab:material}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Classifier & Features & Correct & Accuracy [95\% CI] & McNemar $p$\\
+\midrule
+Random Forest & smoke + TC & 33/41 & 0.80 [0.65, 0.91] & ref.\\
+Random Forest & smoke only & 26/41 & 0.63 [0.47, 0.78] & 0.039\\
+Logistic reg. & smoke + TC & 26/41 & 0.63 [0.47, 0.78] & 0.092\\
+Logistic reg. & smoke only & 25/41 & 0.61 [0.45, 0.76] & 1.00$^{\mathrm{a}}$\\
+Grad.\ boosting & smoke + TC & 30/41 & 0.73 [0.57, 0.86] & 0.38\\
+Grad.\ boosting & smoke only & 25/41 & 0.61 [0.45, 0.76] & 1.00$^{\mathrm{a}}$\\
+$k$-NN ($k{=}5$) & smoke + TC & 24/41 & 0.59 [0.42, 0.74] & 0.012\\
+$k$-NN ($k{=}5$) & smoke only & 24/41 & 0.59 [0.42, 0.74] & 0.75$^{\mathrm{a}}$\\
+\midrule
+RF, smoke gate & smoke only & 21/41 & 0.51 [0.35, 0.67] & $5\times10^{-4}$\\
+RF, LOSO & smoke + TC & 30/41 & 0.73 [0.57, 0.86] & 0.45$^{\mathrm{b}}$\\
+RF, LOSO & smoke only & 26/41 & 0.63 [0.47, 0.78] & 1.00$^{\mathrm{b}}$\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize TC: thermocouple. LOTO-41 unless marked. Only the smoke-gate row is fully smoke-only; the other rows use the thermocouple-containing fused gate and windows timed from heater-on. Chance is 0.20; every row exceeds it ($p \le 10^{-5}$). McNemar against RF with smoke + TC; $^{\mathrm{a}}$against RF with smoke only; $^{\mathrm{b}}$against the same model under LOTO. Smoke gate: the seven-smoke-forest alarm, clock started at that alarm. First alarmed tick, RF smoke + TC: 11/41, 0.27 [0.14, 0.43]. Excluding the four aged tests: 33/37, 0.89 [0.75, 0.97] (smoke + TC) and 26/37, 0.70 [0.53, 0.84] (smoke only).}
+\end{table}

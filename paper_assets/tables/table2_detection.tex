@@ -1,0 +1,29 @@
+\begin{table}[t]
+\caption{Detectors Versus the ISS Scatter Alarm (LOTO-41, Arming Baseline, $N = 3$)}
+\label{tab:detection}
+\centering\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Detector (thr.) & Med. & P90 & +/=/$-$ & $p$ & FA/h [95\% CI]\\
+\midrule
+ISS scatter ($q{=}1$) & 133 & 250 & -- & -- & 0.42 [0.01, 2.35]\\
+Smoke thr.\ ($q{=}1$) & 132 & 200 & 30/8/3 & $3\times10^{-5}$ & 2.11 [0.69, 4.93]\\
+Smoke thr.\ ($m{=}1.25$) & 132 & 205 & 28/7/6 & $6\times10^{-4}$ & 0.42 [0.01, 2.35]\\
+Smoke thr.\ ($m{=}1.5$)$^{\mathrm{a}}$ & 132 & 227 & 31/7/3 & $6\times10^{-5}$ & 0.00 [0, 1.56]\\
+Flight det.\ only ($m{=}1.5$)$^{\mathrm{a}}$ & 132 & 251 & 22/11/8 & 0.02 & 0.00 [0, 1.56]\\
+No P-Trak ($m{=}1.5$)$^{\mathrm{a}}$ & 132 & 251 & 29/9/3 & $4\times10^{-5}$ & 0.00 [0, 1.56]\\
+Smoke IF ($q{=}1$) & 131 & 198 & 29/10/2 & $4\times10^{-6}$ & 2.53 [0.93, 5.51]\\
+CUSUM ($q{=}1$) & 138 & 260 & 12/0/29 & 0.46 & 1.27 [0.26, 3.70]\\
+EWMA ($q{=}1$) & 137 & 259 & 10/0/31 & 0.13 & 0.42 [0.01, 2.35]\\
+One-Class SVM ($q{=}1$) & 131 & 198 & 33/8/0 & $5\times10^{-7}$ & 5.07 [2.62, 8.85]\\
+OC-SVM, tuned ($m{=}1.25$)$^{\mathrm{a,b}}$ & 134 & 303 & 7/11/23 & 0.003 & 0.00 [0, 1.56]\\
+Autoencoder ($q{=}1$) & 139 & 668 & 0/12/29 & $2\times10^{-6}$ & 0.42 [0.01, 2.35]\\
+Autoenc., tuned ($q{=}1$)$^{\mathrm{b}}$ & 138 & 685 & 1/14/26 & $1\times10^{-5}$ & 0.42 [0.01, 2.35]\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{In-plume thermocouple, not deployable}}\\
+Fused 8 IF ($q{=}1$) & 3 & 5 & 41/0/0 & $2\times10^{-8}$ & 2.11 [0.69, 4.93]\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Latency in s after heater-on; P90: 90th-percentile latency; FA/h: false alarms per clean-air hour; IF: Isolation Forest; OC-SVM: One-Class SVM. +/=/$-$: tests in which the detector alarmed before / with / after the ISS alarm; $p$: paired Wilcoxon test. $^{\mathrm{a}}$Zero-false-alarm rows, compared with the ISS alarm also at zero false alarms ($m = 2$; median 134~s, P90 250~s). $^{\mathrm{b}}$Detected 40 of 41; all other rows 41 of 41. Every $p < 0.01$ stays below 0.05 after Holm correction over the 12 comparisons; flight-only becomes 0.05.}
+\end{table}

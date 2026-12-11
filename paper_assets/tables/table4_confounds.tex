@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Confound Controls (LOTO-41, Random Forest Unless Noted)}
+\label{tab:confound}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Control & Correct & Acc. [95\% CI] & $p$ vs chance\\
+\midrule
+Setpoint $R_t/R_0$ only (1-NN) & 40/41 & 0.98 [0.87, 1.00] & $<10^{-20}$\\
+Pre-smoke window, TC features & 16/41 & 0.39 [0.24, 0.55] & 0.004\\
+Pre-smoke window, smoke features & 10/41 & 0.24 [0.12, 0.40] & 0.30\\
+Matched setpoint K/T, smoke + TC & 12/16 & 0.75 [0.48, 0.93] & 0.038$^{\mathrm{a}}$\\
+Matched setpoint K/T, smoke only & 9/16 & 0.56 [0.30, 0.80] & 0.40$^{\mathrm{a}}$\\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize TC: thermocouple. Pre-smoke: one window per test ending 19~s after heater-on, before any smoke alarm. K/T: the 16 Kapton and Teflon tests at $R_t/R_0 \ge 1.43$. In this subset, Kapton and Teflon were swapped in 2 tests (smoke + TC) and 6 tests (smoke only). $^{\mathrm{a}}$One-sided binomial test against 0.5, the chance level for a two-material subset; other rows against 0.2.}
+\end{table}

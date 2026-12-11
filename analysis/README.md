@@ -19,11 +19,16 @@ Outputs go to `results/paper/`. Run from the repository root, in this order:
 | 6 | `python analysis/bootstrap.py` | bootstrap CIs on P90 latency and paired differences | 5 s |
 | 7 | `python analysis/make_tables.py` | `paper_numbers.json`: every table value, exact CIs, Holm-adjusted p | 5 s |
 | 8 | `python analysis/fig_tradeoff.py` | Fig. 1 (`fig_tradeoff.pdf`) | 5 s |
+| 9 | `python analysis/make_paper_assets.py` | `paper_assets/`: Tables I–IV as LaTeX files and Fig. 1 plus three optional figures (PDF and PNG) | 10 s |
 | opt. | `python analysis/seeds.py` | RF accuracy for seeds 1–3 | 5 min |
 
 `python analysis/summarise_s1.py loto results/paper/stage1_simple.csv` prints a quick Stage 1 summary.
 
-The committed CSV and JSON files in `results/paper/` are enough to rerun steps 6–8 directly.
+The committed CSV and JSON files in `results/paper/` are enough to rerun steps 6–9 directly.
+
+In Overleaf, upload `paper_assets/` and use `\input{paper_assets/tables/table2_detection.tex}` and
+`\includegraphics[width=\columnwidth]{paper_assets/figures/fig1_tradeoff.pdf}`. The `STYLE` and
+`SERIES` block in `make_paper_assets.py` sets the look of all figures.
 Intermediate pickles (`cache.pkl`, `gates_*.pkl`) are git-ignored and rebuilt by steps 1 and 4.
 
 ## Notes
