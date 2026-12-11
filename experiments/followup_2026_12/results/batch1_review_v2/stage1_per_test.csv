@@ -1,0 +1,288 @@
+config,test,first_idx,alert_s,fa_events,clean_armed_s
+Fused 8 forests (paper),58,43,3.0,0,12
+"Forest, plume_t only",58,43,3.0,0,12
+"Threshold, plume_t only",58,43,3.0,0,12
+Fused 7 smoke forests,58,170,130.0,0,12
+"Threshold, 7 smoke channels",58,170,130.0,0,12
+ISS scatter alarm,58,169,129.0,0,12
+Hybrid: smoke forests OR plume threshold,58,43,3.0,0,12
+Fused 8 forests (paper),59,125,3.0,0,92
+"Forest, plume_t only",59,125,3.0,0,92
+"Threshold, plume_t only",59,125,3.0,0,92
+Fused 7 smoke forests,59,255,134.0,0,92
+"Threshold, 7 smoke channels",59,255,134.0,0,92
+ISS scatter alarm,59,256,135.0,0,92
+Hybrid: smoke forests OR plume threshold,59,125,3.0,0,92
+Fused 8 forests (paper),60,84,5.0,0,52
+"Forest, plume_t only",60,84,5.0,0,52
+"Threshold, plume_t only",60,84,5.0,0,52
+Fused 7 smoke forests,60,212,133.0,0,52
+"Threshold, 7 smoke channels",60,212,133.0,0,52
+ISS scatter alarm,60,213,134.0,0,52
+Hybrid: smoke forests OR plume threshold,60,84,5.0,0,52
+Fused 8 forests (paper),61,198,2.0,0,166
+"Forest, plume_t only",61,198,2.0,0,166
+"Threshold, plume_t only",61,198,2.0,0,166
+Fused 7 smoke forests,61,325,129.0,0,166
+"Threshold, 7 smoke channels",61,325,129.0,0,166
+ISS scatter alarm,61,325,129.0,0,166
+Hybrid: smoke forests OR plume threshold,61,198,2.0,0,166
+Fused 8 forests (paper),62,183,3.0,2,150
+"Forest, plume_t only",62,183,3.0,0,150
+"Threshold, plume_t only",62,183,3.0,0,150
+Fused 7 smoke forests,62,203,23.0,3,150
+"Threshold, 7 smoke channels",62,217,37.0,1,150
+ISS scatter alarm,62,309,129.0,0,150
+Hybrid: smoke forests OR plume threshold,62,183,3.0,3,150
+Fused 8 forests (paper),64,165,3.0,0,132
+"Forest, plume_t only",64,165,3.0,0,132
+"Threshold, plume_t only",64,165,3.0,0,132
+Fused 7 smoke forests,64,295,133.0,0,132
+"Threshold, 7 smoke channels",64,295,133.0,0,132
+ISS scatter alarm,64,296,134.0,1,132
+Hybrid: smoke forests OR plume threshold,64,165,3.0,0,132
+Fused 8 forests (paper),65,140,3.0,0,107
+"Forest, plume_t only",65,140,3.0,0,107
+"Threshold, plume_t only",65,140,3.0,0,107
+Fused 7 smoke forests,65,267,132.0,0,107
+"Threshold, 7 smoke channels",65,267,132.0,0,107
+ISS scatter alarm,65,269,134.0,0,107
+Hybrid: smoke forests OR plume threshold,65,140,3.0,0,107
+Fused 8 forests (paper),66,126,4.0,0,92
+"Forest, plume_t only",66,126,4.0,0,92
+"Threshold, plume_t only",66,126,4.0,0,92
+Fused 7 smoke forests,66,253,131.0,0,92
+"Threshold, 7 smoke channels",66,253,131.0,0,92
+ISS scatter alarm,66,254,132.0,0,92
+Hybrid: smoke forests OR plume threshold,66,126,4.0,0,92
+Fused 8 forests (paper),67,119,3.0,0,86
+"Forest, plume_t only",67,119,3.0,0,86
+"Threshold, plume_t only",67,119,3.0,0,86
+Fused 7 smoke forests,67,213,98.0,0,86
+"Threshold, 7 smoke channels",67,206,91.0,0,86
+ISS scatter alarm,67,217,102.0,0,86
+Hybrid: smoke forests OR plume threshold,67,119,3.0,0,86
+Fused 8 forests (paper),68,77,2.0,0,45
+"Forest, plume_t only",68,77,2.0,0,45
+"Threshold, plume_t only",68,77,2.0,0,45
+Fused 7 smoke forests,68,302,227.0,0,45
+"Threshold, 7 smoke channels",68,516,442.0,0,45
+ISS scatter alarm,68,369,294.0,0,45
+Hybrid: smoke forests OR plume threshold,68,77,2.0,0,45
+Fused 8 forests (paper),69,87,4.0,0,53
+"Forest, plume_t only",69,87,4.0,0,53
+"Threshold, plume_t only",69,87,4.0,0,53
+Fused 7 smoke forests,69,186,103.0,0,53
+"Threshold, 7 smoke channels",69,918,837.0,0,53
+ISS scatter alarm,69,919,838.0,0,53
+Hybrid: smoke forests OR plume threshold,69,87,4.0,0,53
+Fused 8 forests (paper),70,147,3.0,0,114
+"Forest, plume_t only",70,147,3.0,0,114
+"Threshold, plume_t only",70,147,3.0,0,114
+Fused 7 smoke forests,70,978,836.0,0,114
+"Threshold, 7 smoke channels",70,978,836.0,0,114
+ISS scatter alarm,70,978,836.0,0,114
+Hybrid: smoke forests OR plume threshold,70,147,3.0,0,114
+Fused 8 forests (paper),73,61,3.0,0,30
+"Forest, plume_t only",73,61,3.0,0,30
+"Threshold, plume_t only",73,60,2.0,0,30
+Fused 7 smoke forests,73,185,128.0,0,30
+"Threshold, 7 smoke channels",73,58,0.0,1,30
+ISS scatter alarm,73,185,128.0,0,30
+Hybrid: smoke forests OR plume threshold,73,60,2.0,0,30
+Fused 8 forests (paper),75,153,2.0,0,121
+"Forest, plume_t only",75,153,2.0,0,121
+"Threshold, plume_t only",75,153,2.0,0,121
+Fused 7 smoke forests,75,265,128.0,0,121
+"Threshold, 7 smoke channels",75,264,127.0,0,121
+ISS scatter alarm,75,265,128.0,0,121
+Hybrid: smoke forests OR plume threshold,75,153,2.0,0,121
+Fused 8 forests (paper),76,193,3.0,0,160
+"Forest, plume_t only",76,193,3.0,0,160
+"Threshold, plume_t only",76,193,3.0,0,160
+Fused 7 smoke forests,76,324,135.0,0,160
+"Threshold, 7 smoke channels",76,324,135.0,0,160
+ISS scatter alarm,76,326,137.0,0,160
+Hybrid: smoke forests OR plume threshold,76,193,3.0,0,160
+Fused 8 forests (paper),77,173,3.0,0,140
+"Forest, plume_t only",77,173,3.0,0,140
+"Threshold, plume_t only",77,173,3.0,0,140
+Fused 7 smoke forests,77,297,127.0,0,140
+"Threshold, 7 smoke channels",77,254,84.0,0,140
+ISS scatter alarm,77,298,128.0,0,140
+Hybrid: smoke forests OR plume threshold,77,173,3.0,0,140
+Fused 8 forests (paper),78,48,3.0,0,16
+"Forest, plume_t only",78,48,3.0,0,16
+"Threshold, plume_t only",78,48,3.0,0,16
+Fused 7 smoke forests,78,172,127.0,0,16
+"Threshold, 7 smoke channels",78,172,127.0,0,16
+ISS scatter alarm,78,173,128.0,0,16
+Hybrid: smoke forests OR plume threshold,78,48,3.0,0,16
+Fused 8 forests (paper),79,205,3.0,0,172
+"Forest, plume_t only",79,205,3.0,0,172
+"Threshold, plume_t only",79,204,2.0,0,172
+Fused 7 smoke forests,79,327,125.0,0,172
+"Threshold, 7 smoke channels",79,327,125.0,0,172
+ISS scatter alarm,79,327,125.0,0,172
+Hybrid: smoke forests OR plume threshold,79,204,2.0,0,172
+Fused 8 forests (paper),80,214,3.0,0,181
+"Forest, plume_t only",80,214,3.0,0,181
+"Threshold, plume_t only",80,214,3.0,0,181
+Fused 7 smoke forests,80,340,129.0,0,181
+"Threshold, 7 smoke channels",80,340,129.0,0,181
+ISS scatter alarm,80,340,129.0,0,181
+Hybrid: smoke forests OR plume threshold,80,214,3.0,0,181
+Fused 8 forests (paper),81,161,2.0,0,129
+"Forest, plume_t only",81,161,2.0,0,129
+"Threshold, plume_t only",81,161,2.0,0,129
+Fused 7 smoke forests,81,285,126.0,0,129
+"Threshold, 7 smoke channels",81,273,114.0,0,129
+ISS scatter alarm,81,285,126.0,0,129
+Hybrid: smoke forests OR plume threshold,81,161,2.0,0,129
+Fused 8 forests (paper),82,447,3.0,0,414
+"Forest, plume_t only",82,447,3.0,0,414
+"Threshold, plume_t only",82,447,3.0,0,414
+Fused 7 smoke forests,82,570,129.0,0,414
+"Threshold, 7 smoke channels",82,570,129.0,0,414
+ISS scatter alarm,82,571,130.0,0,414
+Hybrid: smoke forests OR plume threshold,82,447,3.0,0,414
+Fused 8 forests (paper),84,282,3.0,1,249
+"Forest, plume_t only",84,282,3.0,0,249
+"Threshold, plume_t only",84,282,3.0,0,249
+Fused 7 smoke forests,84,411,132.0,1,249
+"Threshold, 7 smoke channels",84,411,132.0,0,249
+ISS scatter alarm,84,412,133.0,0,249
+Hybrid: smoke forests OR plume threshold,84,282,3.0,1,249
+Fused 8 forests (paper),85,150,3.0,0,117
+"Forest, plume_t only",85,150,3.0,0,117
+"Threshold, plume_t only",85,150,3.0,0,117
+Fused 7 smoke forests,85,248,102.0,0,117
+"Threshold, 7 smoke channels",85,276,130.0,0,117
+ISS scatter alarm,85,276,130.0,0,117
+Hybrid: smoke forests OR plume threshold,85,150,3.0,0,117
+Fused 8 forests (paper),86,169,3.0,0,137
+"Forest, plume_t only",86,169,3.0,0,137
+"Threshold, plume_t only",86,169,3.0,0,137
+Fused 7 smoke forests,86,271,105.0,0,137
+"Threshold, 7 smoke channels",86,298,132.0,0,137
+ISS scatter alarm,86,299,133.0,0,137
+Hybrid: smoke forests OR plume threshold,86,169,3.0,0,137
+Fused 8 forests (paper),87,141,4.0,0,107
+"Forest, plume_t only",87,141,4.0,0,107
+"Threshold, plume_t only",87,141,4.0,0,107
+Fused 7 smoke forests,87,215,78.0,0,107
+"Threshold, 7 smoke channels",87,195,58.0,0,107
+ISS scatter alarm,87,219,82.0,0,107
+Hybrid: smoke forests OR plume threshold,87,141,4.0,0,107
+Fused 8 forests (paper),89,142,3.0,0,110
+"Forest, plume_t only",89,142,3.0,0,110
+"Threshold, plume_t only",89,142,3.0,0,110
+Fused 7 smoke forests,89,204,65.0,0,110
+"Threshold, 7 smoke channels",89,184,45.0,0,110
+ISS scatter alarm,89,209,70.0,0,110
+Hybrid: smoke forests OR plume threshold,89,142,3.0,0,110
+Fused 8 forests (paper),91,76,3.0,0,43
+"Forest, plume_t only",91,76,3.0,0,43
+"Threshold, plume_t only",91,76,3.0,0,43
+Fused 7 smoke forests,91,132,59.0,0,43
+"Threshold, 7 smoke channels",91,126,53.0,0,43
+ISS scatter alarm,91,143,70.0,0,43
+Hybrid: smoke forests OR plume threshold,91,76,3.0,0,43
+Fused 8 forests (paper),93,190,2.0,1,158
+"Forest, plume_t only",93,190,2.0,0,158
+"Threshold, plume_t only",93,191,3.0,0,158
+Fused 7 smoke forests,93,315,131.0,1,158
+"Threshold, 7 smoke channels",93,286,100.0,1,158
+ISS scatter alarm,93,315,131.0,0,158
+Hybrid: smoke forests OR plume threshold,93,191,3.0,1,158
+Fused 8 forests (paper),94,419,3.0,0,386
+"Forest, plume_t only",94,419,3.0,0,386
+"Threshold, plume_t only",94,419,3.0,0,386
+Fused 7 smoke forests,94,543,129.0,0,386
+"Threshold, 7 smoke channels",94,514,98.0,0,386
+ISS scatter alarm,94,544,130.0,0,386
+Hybrid: smoke forests OR plume threshold,94,419,3.0,0,386
+Fused 8 forests (paper),95,547,5.0,0,512
+"Forest, plume_t only",95,547,5.0,0,512
+"Threshold, plume_t only",95,546,4.0,0,512
+Fused 7 smoke forests,95,736,195.0,0,512
+"Threshold, 7 smoke channels",95,736,195.0,0,512
+ISS scatter alarm,95,737,196.0,0,512
+Hybrid: smoke forests OR plume threshold,95,546,4.0,0,512
+Fused 8 forests (paper),96,786,5.0,0,751
+"Forest, plume_t only",96,786,5.0,0,751
+"Threshold, plume_t only",96,786,5.0,0,751
+Fused 7 smoke forests,96,975,194.0,0,751
+"Threshold, 7 smoke channels",96,975,194.0,0,751
+ISS scatter alarm,96,975,194.0,0,751
+Hybrid: smoke forests OR plume threshold,96,786,5.0,0,751
+Fused 8 forests (paper),97,162,4.0,1,128
+"Forest, plume_t only",97,162,4.0,0,128
+"Threshold, plume_t only",97,162,4.0,0,128
+Fused 7 smoke forests,97,355,198.0,1,128
+"Threshold, 7 smoke channels",97,355,198.0,0,128
+ISS scatter alarm,97,357,200.0,0,128
+Hybrid: smoke forests OR plume threshold,97,162,4.0,1,128
+Fused 8 forests (paper),98,181,5.0,0,147
+"Forest, plume_t only",98,181,5.0,0,147
+"Threshold, plume_t only",98,181,5.0,0,147
+Fused 7 smoke forests,98,369,193.0,0,147
+"Threshold, 7 smoke channels",98,369,193.0,0,147
+ISS scatter alarm,98,369,193.0,0,147
+Hybrid: smoke forests OR plume threshold,98,181,5.0,0,147
+Fused 8 forests (paper),99,163,6.0,0,128
+"Forest, plume_t only",99,163,6.0,0,128
+"Threshold, plume_t only",99,163,6.0,0,128
+Fused 7 smoke forests,99,354,197.0,0,128
+"Threshold, 7 smoke channels",99,354,197.0,0,128
+ISS scatter alarm,99,355,198.0,0,128
+Hybrid: smoke forests OR plume threshold,99,163,6.0,0,128
+Fused 8 forests (paper),100,137,4.0,0,103
+"Forest, plume_t only",100,137,4.0,0,103
+"Threshold, plume_t only",100,137,4.0,0,103
+Fused 7 smoke forests,100,274,141.0,0,103
+"Threshold, 7 smoke channels",100,274,141.0,0,103
+ISS scatter alarm,100,279,147.0,0,103
+Hybrid: smoke forests OR plume threshold,100,137,4.0,0,103
+Fused 8 forests (paper),101,90,4.0,0,56
+"Forest, plume_t only",101,90,4.0,0,56
+"Threshold, plume_t only",101,90,4.0,0,56
+Fused 7 smoke forests,101,272,186.0,0,56
+"Threshold, 7 smoke channels",101,237,151.0,0,56
+ISS scatter alarm,101,276,190.0,0,56
+Hybrid: smoke forests OR plume threshold,101,90,4.0,0,56
+Fused 8 forests (paper),103,712,6.0,0,681
+"Forest, plume_t only",103,712,6.0,0,681
+"Threshold, plume_t only",103,712,6.0,0,681
+Fused 7 smoke forests,103,961,256.0,0,681
+"Threshold, 7 smoke channels",103,961,256.0,0,681
+ISS scatter alarm,103,962,257.0,0,681
+Hybrid: smoke forests OR plume threshold,103,712,6.0,0,681
+Fused 8 forests (paper),105,147,3.0,0,114
+"Forest, plume_t only",105,147,3.0,0,114
+"Threshold, plume_t only",105,147,3.0,0,114
+Fused 7 smoke forests,105,395,251.0,0,114
+"Threshold, 7 smoke channels",105,344,200.0,0,114
+ISS scatter alarm,105,394,250.0,0,114
+Hybrid: smoke forests OR plume threshold,105,147,3.0,0,114
+Fused 8 forests (paper),106,152,5.0,0,118
+"Forest, plume_t only",106,152,5.0,0,118
+"Threshold, plume_t only",106,152,5.0,0,118
+Fused 7 smoke forests,106,335,189.0,0,118
+"Threshold, 7 smoke channels",106,337,191.0,0,118
+ISS scatter alarm,106,336,190.0,0,118
+Hybrid: smoke forests OR plume threshold,106,152,5.0,0,118
+Fused 8 forests (paper),107,1997,4.0,0,1963
+"Forest, plume_t only",107,1997,4.0,0,1963
+"Threshold, plume_t only",107,1997,4.0,3,1963
+Fused 7 smoke forests,107,2184,191.0,0,1963
+"Threshold, 7 smoke channels",107,2185,192.0,0,1963
+ISS scatter alarm,107,2185,192.0,0,1963
+Hybrid: smoke forests OR plume threshold,107,1997,4.0,3,1963
+Fused 8 forests (paper),108,91,4.0,0,57
+"Forest, plume_t only",108,91,4.0,0,57
+"Threshold, plume_t only",108,91,4.0,0,57
+Fused 7 smoke forests,108,277,190.0,0,57
+"Threshold, 7 smoke channels",108,87,0.0,2,57
+ISS scatter alarm,108,278,191.0,0,57
+Hybrid: smoke forests OR plume threshold,108,91,4.0,0,57
