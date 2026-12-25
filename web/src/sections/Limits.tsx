@@ -40,7 +40,7 @@ export function Footer() {
       </ul>
       <div className="credits">
         <p>
-          The team built the hackathon project and everything on this site. Prof. Shibli Nisar (MCS, NUST) supervised
+          The team did the hackathon project and all other work themselves. Prof. Shibli Nisar (MCS, NUST) supervised
           the research paper only.
         </p>
         <p>

@@ -76,6 +76,7 @@ nav .menu { display: none; padding: 10px 0; }
 .hero.filming::after { height: 46%; background: linear-gradient(transparent, #050509e6); }
 .filming body { overflow: hidden; }
 .hero-scene { position: absolute; inset: 0; }
+.hero-scene .scene-failed { inset: 0 var(--gutter) 0 58%; margin: 0; }
 .hero-copy { position: relative; z-index: 1; max-width: min(52%, 780px); pointer-events: none; }
 .hero-copy .actions { pointer-events: auto; }
 .hero h1 { position: relative; font-size: clamp(2.7rem, 6.4vw, 6.2rem); font-weight: 600; line-height: 0.99; }
@@ -307,6 +308,7 @@ footer .brand { color: var(--bone); font-size: 1.375rem; letter-spacing: -0.01em
 @media (max-width: 899px) {
   .hero { height: max(720px, 100svh); align-items: flex-start; padding-top: 92px; }
   .hero:not(.filming)::before { background: linear-gradient(#050509a6 30%, transparent 58%); }
+  .hero-scene .scene-failed { inset: auto var(--gutter) 90px; }
   .hero-copy { max-width: 620px; }
   .hero h1 { font-size: clamp(2.6rem, 10.6vw, 5rem); }
   .lede { margin: 20px 0 24px; }
