@@ -63,6 +63,9 @@ export abstract class Scene3D {
   width = 1
   height = 1
   dirty = true
+  /** Most pixels a scene may draw; soft scenes can set this lower. */
+  protected pixelBudget = 2.6e6
+  private quality = 1
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
@@ -72,7 +75,8 @@ export abstract class Scene3D {
   resize(w: number, h: number) {
     this.width = w
     this.height = h
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, w < 720 ? 1.75 : 2))
+    const ratio = Math.min(devicePixelRatio, w < 720 ? 1.75 : 2, Math.sqrt(this.pixelBudget / (w * h)))
+    this.renderer.setPixelRatio(ratio * this.quality)
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
     this.layout()
@@ -81,6 +85,13 @@ export abstract class Scene3D {
   }
 
   protected layout() {}
+
+  /** Trade resolution for speed on devices that cannot hold the frame rate. */
+  lowerQuality() {
+    if (this.quality <= 0.5) return
+    this.quality = Math.max(0.5, this.quality * 0.8)
+    this.resize(this.width, this.height)
+  }
 
   /** Advance and draw one frame. Scenes skip drawing when nothing changed. */
   abstract frame(dt: number): void

@@ -45,7 +45,7 @@ const fragmentShader = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - .5) * 2.;
     float a = smoothstep(1., .1, d) * smoothstep(0., .06, vAge) * pow(1. - vAge, .9);
-    gl_FragColor = vec4(mix(uHot, uSmoke, smoothstep(.02, .3, vAge)), a * .5 * uFade);
+    gl_FragColor = vec4(mix(uHot, uSmoke, smoothstep(.02, .3, vAge)), a * .58 * uFade);
     #include <colorspace_fragment>
   }
 `
@@ -61,11 +61,12 @@ export class SmokeScene extends Scene3D {
   private scroll = 0
   private distance = 9
   private still = reducedMotion()
+  protected pixelBudget = 1.1e6
 
   constructor(canvas: HTMLCanvasElement) {
     super(canvas)
     this.renderer.toneMapping = ACESFilmicToneMapping
-    const n = innerWidth < 720 ? 3200 : 6500
+    const n = innerWidth < 720 ? 2600 : 4200
     const seed = new Float32Array(n * 4)
     const size = new Float32Array(n)
     for (let i = 0; i < n; i++) {
@@ -73,7 +74,7 @@ export class SmokeScene extends Scene3D {
       const a = Math.random() * Math.PI * 2
       const r = Math.sqrt(1 - y * y)
       seed.set([Math.cos(a) * r, y, Math.sin(a) * r, Math.random()], i * 4)
-      size[i] = 0.035 + 0.1 * Math.random() ** 3
+      size[i] = 0.036 + 0.075 * Math.random() ** 3
     }
     const geo = new BufferGeometry()
     geo.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3))

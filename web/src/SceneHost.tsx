@@ -24,10 +24,18 @@ export function SceneHost<S extends Scene3D>({ create, onReady, label, className
     let visible = false
     let started = false
     let gone = false
+    let slow = 0
 
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.05, (t - last) / 1000)
+      const gap = t - last
+      const dt = Math.min(0.05, gap / 1000)
+      // Long gaps are background throttling, not a slow device.
+      if (gap < 120) slow = gap > 21 ? slow + 1 : Math.max(0, slow - 1)
+      if (slow > 45) {
+        slow = 0
+        scene!.lowerQuality()
+      }
       last = t
       scene!.frame(dt)
     }
