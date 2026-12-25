@@ -10,6 +10,10 @@
 
 [![The Flame in Freefall website: a spherical blue flame floating above Earth at night, surrounded by smoke, below a smoke detector](docs/images/web_interface.jpg)](https://flame-in-freefall-nu.vercel.app)
 
+**Demo video (1 min 11 s, with sound):**
+
+[![Play the demo video: the system notices the heat in 3 seconds, the station alarm takes 2 minutes 13 seconds](docs/images/demo_video.jpg)](docs/media/flame_in_freefall_demo.mp4)
+
 `web/` is a static 3D site that runs on the committed results. It opens on a flame that turns into a floating sphere when gravity is switched off, and has a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results. A narrated 45-second film, with a choice of voices, explains the project to someone new to it. Earth imagery: NASA Blue Marble and Black Marble.
 
 ```bash
