@@ -322,6 +322,8 @@ The FLEX burn-time and flame-outcome models embedded in the dashboard are descri
 
 ### 8.1 Web interface
 
+Live site: <https://flame-in-freefall-nu.vercel.app>
+
 `web/` is a static 3D site that runs on the committed results. It has a gravity demonstration, a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results.
 
 ```bash

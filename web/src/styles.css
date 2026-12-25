@@ -61,6 +61,7 @@ nav .menu { display: none; padding: 10px 0; }
 /* Hero */
 .hero { position: relative; min-height: max(640px, 100svh); padding: 0 var(--gutter); display: flex; align-items: center; }
 .hero-scene { position: absolute; inset: 0; }
+.hero-scene .scene-failed { inset: 0 var(--gutter) 0 55%; margin: 0; }
 .hero-copy { position: relative; max-width: min(46%, 680px); pointer-events: none; padding-bottom: 40px; }
 .hero-copy > * { pointer-events: auto; }
 .hero-copy h1 { pointer-events: none; }
@@ -242,6 +243,7 @@ footer ul { display: grid; gap: 10px; align-content: start; flex: none; }
 
 @media (max-width: 899px) {
   .hero { flex-direction: column; align-items: stretch; padding-top: 96px; padding-bottom: 36px; min-height: 0; }
+  .hero-scene .scene-failed { inset: 0; margin: auto; }
   .hero-copy { max-width: 640px; padding: 0; order: 1; }
   .hero-scene { position: relative; inset: auto; order: 2; height: clamp(300px, 52svh, 520px); margin: 12px calc(var(--gutter) * -1) 0; }
   .gravity { position: static; order: 3; width: 100%; max-width: 560px; }
