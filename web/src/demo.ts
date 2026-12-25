@@ -85,7 +85,7 @@ class Demo {
   private load() {
     const { voice, t } = this.state
     const audio = (this.audio ??= new Audio())
-    audio.src = `/audio/${voice}.mp3`
+    audio.src = `/audio/film/${voice}.mp3`
     audio.volume = 0.85
     audio.currentTime = t
     return audio
