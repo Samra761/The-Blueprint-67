@@ -133,7 +133,7 @@ const flameFragment = /* glsl */ `
     vec3 lo = min(t1, t2), hi = max(t1, t2);
     float near = max(max(lo.x, lo.y), max(lo.z, 0.)), far = min(hi.x, min(hi.y, hi.z));
     if (far <= near) discard;
-    const float N = 26.;
+    const float N = 21.;
     float ds = (far - near) / N;
     float t = near + ds * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
     vec3 sum = vec3(0.);
@@ -287,7 +287,7 @@ function noiseTexture() {
 /** A flame, its smoke and a ceiling detector, first on Earth and then in orbit. */
 export class StageScene extends Scene3D {
   orbit = new Orbit(-0.3, 0.06, { az: 1.5, el: [-0.12, 0.6] })
-  protected pixelBudget = 1.15e6
+  protected pixelBudget = 1e6
   private scene = new Scene()
   private sky = new Scene()
   private still = reducedMotion()
