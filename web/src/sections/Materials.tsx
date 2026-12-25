@@ -2,6 +2,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useRef, useState } from 'react'
 import { MATERIALS, type Material, materialName, tests } from '../data/study'
+import { useDemoValue } from '../demo'
 import type { SampleScene } from '../scenes'
 import { SceneHost } from '../SceneHost'
 
@@ -26,6 +27,8 @@ export function Materials({ onOpen }: { onOpen: (id: number) => void }) {
     scene.current?.setMaterial(v)
   }
 
+  useDemoValue<Material>((t) => (t < 24.4 ? null : t < 26.4 ? 'Kapton' : t < 28.2 ? 'Silicone' : 'Teflon'), choose)
+
   return (
     <section className="band" id="materials" aria-labelledby="materials-title">
       <header className="intro">
@@ -35,7 +38,7 @@ export function Materials({ onOpen }: { onOpen: (id: number) => void }) {
           it gets {count('settled')} of 41.
         </p>
       </header>
-      <div className="split materials">
+      <div className="split materials" id="materials-view">
         <SceneHost
           className="sample-scene"
           label="A 3D model of the selected material."

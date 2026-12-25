@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { demo, useDemoValue } from '../demo'
 import type { SmokeScene } from '../scenes'
 import { SceneHost } from '../SceneHost'
 import { reducedMotion, scrollToId } from '../motion'
@@ -21,6 +22,8 @@ export function Hero() {
   }
   const touched = useRef(false)
 
+  useDemoValue((t) => (t < 2.7 ? 1 : 0), (v) => { touched.current = true; change(v) })
+
   useEffect(() => {
     const onScroll = () => {
       const h = section.current?.offsetHeight ?? 1
@@ -33,6 +36,7 @@ export function Hero() {
   return (
     <section className="hero" ref={section} id="top">
       <SceneHost
+        id="smoke-view"
         className="hero-scene"
         label="Smoke leaving a heated sample beneath a ceiling smoke detector."
         create={(s, canvas) => new s.SmokeScene(canvas)}
@@ -44,7 +48,10 @@ export function Hero() {
           Flame in Freefall reads eight sensors every second to catch overheating material early, then works out what
           the material is.
         </p>
-        <button type="button" className="primary" onClick={() => scrollToId('replay')}>Replay a real test</button>
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => demo.start()}>Play the 30-second demo</button>
+          <button type="button" className="secondary" onClick={() => scrollToId('replay')}>Replay a real test</button>
+        </div>
       </div>
       <div className="gravity">
         <label htmlFor="gravity">Gravity</label>

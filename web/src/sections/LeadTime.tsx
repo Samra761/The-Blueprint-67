@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { MATERIALS, materialName, median, tests } from '../data/study'
+import { useDemoValue } from '../demo'
 import { Count, Segmented } from '../ui'
 
 const AXIS = 300
@@ -9,6 +10,7 @@ type Mode = 'all' | 'smoke'
 
 export function LeadTime({ onOpen }: { onOpen: (id: number) => void }) {
   const [mode, setMode] = useState<Mode>('all')
+  useDemoValue<Mode>((t) => (t < 13.8 || t >= 20.2 ? null : t < 17 ? 'all' : 'smoke'), setMode)
   const alarm = (t: (typeof tests)[number]) => (mode === 'all' ? t.model : t.smoke)
   const faster = tests.filter((t) => alarm(t) < t.iss).length
 
@@ -19,7 +21,7 @@ export function LeadTime({ onOpen }: { onOpen: (id: number) => void }) {
         <p>That held in all 41 tests. Each line below is one test, from the model’s alarm to the detector’s.</p>
       </header>
 
-      <div className="lead-head">
+      <div className="lead-head" id="lead-view">
         <Segmented<Mode>
           label="Sensors used by the model" value={mode} onChange={setMode}
           options={[{ value: 'all', label: 'With the thermocouple' }, { value: 'smoke', label: 'Smoke sensors only' }]}

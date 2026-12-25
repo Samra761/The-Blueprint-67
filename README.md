@@ -4,6 +4,26 @@
 
 ![Python](https://img.shields.io/badge/python-3.11-blue) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue) ![Verification](https://img.shields.io/badge/verify-python%20scripts%2Fverify__repo.py-brightgreen)
 
+## Web interface
+
+**Live site: <https://flame-in-freefall-nu.vercel.app>**
+
+[![The Flame in Freefall website: smoke spreading in all directions around a heated sample in zero gravity, below a ceiling smoke detector](docs/images/web_interface.jpg)](https://flame-in-freefall-nu.vercel.app)
+
+`web/` is a static 3D site that runs on the committed results. It has a gravity demonstration, a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results. A narrated 30-second demo, with a choice of voices, walks through all of it.
+
+```bash
+cd web
+npm ci
+npm run dev        # local development
+npm run build      # type-check and production build into web/dist
+npm run data       # regenerate the JSON from the committed artifacts (Python, standard library only)
+```
+
+On Vercel, set the project's Root Directory to `web`. The remaining settings are in `web/vercel.json`, and no environment variables are needed. Alarm times and material calls come from `results/chained_loto_per_test.csv` (arming baseline, N = 3, `psi101` labels). The sensor selector uses `reports/sensor_sensitivity/`, whose ISS reference median is 134 s rather than 133 s because that study uses a different clean-air baseline.
+
+---
+
 > **Reproduce every reported number in about 10 seconds, without training any model:**
 > ```bash
 > pip install -r requirements.txt && python scripts/verify_repo.py
@@ -319,22 +339,6 @@ The-Blueprint-67/
 `streamlit run dashboard/app.py` opens an offline dashboard with eight pages: live SAME test replay with risk score, alarm comparison and material prediction; FLEX, BASS-II and Saffire-I flame analytics; a dataset explorer with per-source provenance; a FLEX flame simulator running in the browser; model status; sensor profiles; telemetry streams; and the variable registry. The dashboard reads the sensor integration workspace (`Sensor_Systems_and_Telemetry_Integration/`, package v2.1.6). That workspace normalises seven PSI source tables, SAME-R (PSI-101/102) and Saffire-III (PSI-100) into validated, timestamped packets with provenance. No timestamps are fabricated, and instrument error codes are kept as nulls with a quality flag. Its own documentation is in `Sensor_Systems_and_Telemetry_Integration/README.md`.
 
 The FLEX burn-time and flame-outcome models embedded in the dashboard are described in `docs/reports/`. They are outside the scope of `verify_repo.py`.
-
-### 8.1 Web interface
-
-Live site: <https://flame-in-freefall-nu.vercel.app>
-
-`web/` is a static 3D site that runs on the committed results. It has a gravity demonstration, a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results.
-
-```bash
-cd web
-npm ci
-npm run dev        # local development
-npm run build      # type-check and production build into web/dist
-npm run data       # regenerate the JSON from the committed artifacts (Python, standard library only)
-```
-
-On Vercel, set the project's Root Directory to `web`. The remaining settings are in `web/vercel.json`, and no environment variables are needed. Alarm times and material calls come from `results/chained_loto_per_test.csv` (arming baseline, N = 3, `psi101` labels). The sensor selector uses `reports/sensor_sensitivity/`, whose ISS reference median is 134 s rather than 133 s because that study uses a different clean-air baseline.
 
 ## 9. Team
 

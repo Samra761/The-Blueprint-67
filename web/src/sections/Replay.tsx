@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   CHANNELS, MATERIALS, type Channel, type Telemetry, type Test, loadTelemetry, materialName, tests,
 } from '../data/study'
+import { useDemoValue } from '../demo'
 import type { RidgeScene } from '../scenes'
 import { SceneHost } from '../SceneHost'
 import { Segmented } from '../ui'
@@ -65,6 +66,12 @@ export function Replay({ id, onSelect }: { id: number; onSelect: (id: number) =>
     return () => cancelAnimationFrame(raf)
   }, [playing, speed, test.end])
   useEffect(() => { if (playing && now >= test.end) setPlaying(false) }, [playing, now, test.end])
+
+  // Hold in clean air while the page scrolls here, then run at 10 times real speed.
+  useDemoValue(
+    (t) => (t < 5.4 || t >= 13.8 ? null : Math.round(Math.max(START, START + (t - 6.4) * 10) * 10) / 10),
+    (v) => { setPlaying(false); setNow(v) },
+  )
 
   const toggle = () => {
     if (!playing && now >= test.end) setNow(START)

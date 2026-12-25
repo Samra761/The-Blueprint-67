@@ -8,10 +8,11 @@ interface Props<S extends Scene3D> {
   onReady: (scene: S) => void
   label: string
   className?: string
+  id?: string
 }
 
 /** Loads a 3D scene when it nears the viewport, runs it only while visible, and wires drag and arrow keys. */
-export function SceneHost<S extends Scene3D>({ create, onReady, label, className = '' }: Props<S>) {
+export function SceneHost<S extends Scene3D>({ create, onReady, label, className = '', id }: Props<S>) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
@@ -117,7 +118,7 @@ export function SceneHost<S extends Scene3D>({ create, onReady, label, className
   }, [])
 
   return (
-    <div className={`scene ${state} ${className}`}>
+    <div id={id} className={`scene ${state} ${className}`}>
       <canvas ref={canvas} tabIndex={0} role="img" aria-label={`${label} Drag or use the arrow keys to rotate.`} />
       <div ref={overlay} className="scene-overlay" aria-hidden="true" />
       {state === 'failed' && (

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { CHANNELS, type Channel, subset } from '../data/study'
+import { useDemoValue } from '../demo'
 import { reducedMotion } from '../motion'
 import { Count } from '../ui'
 
@@ -14,6 +15,8 @@ export function Sensors() {
   const [on, setOn] = useState<Set<Channel>>(new Set(PRESETS[0].pick))
   const rack = useRef<HTMLDivElement>(null)
   const r = subset(on)
+
+  useDemoValue((t) => (t < 20.2 || t >= 24.4 ? null : t < 21.8 ? 2 : 0), (i) => setOn(new Set(PRESETS[i].pick)))
 
   const flip = (id: Channel) => {
     const next = new Set(on)
@@ -38,7 +41,7 @@ export function Sensors() {
         <h2 id="sensors-title">Eight sensors is more than you need</h2>
         <p>Switch sensors on and off. All 255 combinations were scored on the same 41 tests, and this shows the result.</p>
       </header>
-      <div className="split">
+      <div className="split" id="sensors-view">
         <div>
           <div className="stage" onPointerMove={tilt} onPointerLeave={level}>
             <div className="rack" ref={rack}>
