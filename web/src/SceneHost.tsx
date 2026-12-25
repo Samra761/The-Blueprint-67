@@ -29,7 +29,9 @@ export function SceneHost<S extends Scene3D>({ create, onReady, label, className
 
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick)
+      // On 120 and 144 Hz screens draw every other refresh, which leaves the graphics chip room to breathe.
       const gap = t - last
+      if (gap >= 0 && gap < 11) return
       const dt = Math.max(0, Math.min(0.05, gap / 1000))
       // Long gaps are background throttling, not a slow device.
       if (gap < 120) slow = gap > 21 ? slow + 1 : Math.max(0, slow - 1)

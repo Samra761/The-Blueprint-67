@@ -287,7 +287,7 @@ function noiseTexture() {
 /** A flame, its smoke and a ceiling detector, first on Earth and then in orbit. */
 export class StageScene extends Scene3D {
   orbit = new Orbit(-0.3, 0.06, { az: 1.5, el: [-0.12, 0.6] })
-  protected pixelBudget = 1e6
+  protected pixelBudget = 8.5e5
   private scene = new Scene()
   private sky = new Scene()
   private still = reducedMotion()
