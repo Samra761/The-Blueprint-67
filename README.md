@@ -354,7 +354,7 @@ The FLEX burn-time and flame-outcome models embedded in the dashboard are descri
 | Faiza | UI/UX & Domain Researcher (MCS, NUST) | Repository foundation and reproducibility suite (Task 1), interface design, experimental setup and domain synthesis |
 | Kashaf | Embedded Systems & Sensor Lead (MCS, NUST) | Per-sensor sensitivity analysis and LOTO ablation figures (Task 4), telemetry integration |
 
-**Academic supervision.** This work is carried out under faculty supervision at the Military College of Signals (MCS), National University of Sciences and Technology (NUST), Pakistan (Prof. Shibli Nisar).
+**Academic supervision.** Prof. Shibli Nisar (Military College of Signals, NUST) supervised the research paper only. The hackathon project and all other work in this repository were done by the team.
 
 ### 9.2 NASA Space Apps Challenge 2026 hackathon roster (Nov 2026, Islamabad)
 

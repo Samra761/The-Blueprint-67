@@ -40,8 +40,8 @@ export function Footer() {
       </ul>
       <div className="credits">
         <p>
-          Carried out under faculty supervision at the Military College of Signals (MCS), National University of
-          Sciences and Technology (NUST), Pakistan (Prof. Shibli Nisar).
+          The team built the hackathon project and everything on this site. Prof. Shibli Nisar (MCS, NUST) supervised
+          the research paper only.
         </p>
         <p>
           The first prototype was built during the NASA Space Apps Challenge 2026 in Islamabad. We gratefully
