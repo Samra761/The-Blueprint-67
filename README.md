@@ -1,6 +1,6 @@
 # Flame in Freefall: Causal Two-Stage Smoke Detection and Material Identification for Microgravity Fire Safety
 
-**The Blueprint 67** · NASA Space Apps Challenge 2026 (Islamabad) · MCS NUST AI & ML Lab review
+**The Blueprint 67** · NASA Space Apps Challenge 2026 (Islamabad)
 
 ![Python](https://img.shields.io/badge/python-3.11-blue) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue) ![Verification](https://img.shields.io/badge/verify-python%20scripts%2Fverify__repo.py-brightgreen)
 
@@ -350,7 +350,7 @@ On Vercel, set the project's Root Directory to `web`. The remaining settings are
 | Faiza | UI/UX & Domain Researcher (MCS, NUST) | Repository foundation and reproducibility suite (Task 1), interface design, experimental setup and domain synthesis |
 | Kashaf | Embedded Systems & Sensor Lead (MCS, NUST) | Per-sensor sensitivity analysis and LOTO ablation figures (Task 4), telemetry integration |
 
-**Academic supervision.** This work is carried out under faculty supervision at the AI & ML Lab, Military College of Signals (MCS), National University of Sciences and Technology (NUST), Pakistan (Prof. Shibli Nisar).
+**Academic supervision.** This work is carried out under faculty supervision at the Military College of Signals (MCS), National University of Sciences and Technology (NUST), Pakistan (Prof. Shibli Nisar).
 
 ### 9.2 NASA Space Apps Challenge 2026 hackathon roster (Nov 2026, Islamabad)
 
