@@ -302,7 +302,7 @@ footer .brand { color: var(--bone); font-size: 1.375rem; letter-spacing: -0.01em
 .team li { display: grid; grid-template-columns: 1fr 3fr 7em; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--edge); }
 .team span:last-child { text-align: right; }
 .team strong { color: var(--bone); font-weight: 600; }
-.credits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(32px, 4vw, 64px); margin-top: 44px; }
+.credits { display: grid; grid-template-columns: repeat(2, minmax(0, 60ch)); gap: 24px clamp(32px, 4vw, 64px); margin-top: 44px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 48px; }
 
 @media (max-width: 899px) {

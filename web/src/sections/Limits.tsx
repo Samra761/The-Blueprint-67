@@ -40,10 +40,6 @@ export function Footer() {
       </ul>
       <div className="credits">
         <p>
-          The team did the hackathon project and all other work themselves. Prof. Shibli Nisar (MCS, NUST) supervised
-          the research paper only.
-        </p>
-        <p>
           The first prototype was built during the NASA Space Apps Challenge 2026 in Islamabad. We gratefully
           acknowledge Wania, Data Engineer, who took part in the hackathon phase.
         </p>

@@ -328,8 +328,6 @@ The-Blueprint-67/
 ├── Sensor_Systems_and_Telemetry_Integration/   telemetry packets, registry, adapter (v2.1.6)
 ├── experiments/followup_2026_12/   Dec 2026 follow-up experiments, outputs and review notes
 ├── analysis/                 extra baselines, sensor ablations, bootstrap and confound analyses
-├── results/paper/            outputs of analysis/
-├── paper_assets/             tables (LaTeX) and figures generated from results/paper/
 ├── docs/reports/             technical report (PDF, DOCX)
 └── models/                   trained binaries (git-ignored)
 ```
@@ -344,7 +342,7 @@ The FLEX burn-time and flame-outcome models embedded in the dashboard are descri
 
 **The Blueprint 67**
 
-### 9.1 Research and IEEE publication team (post-hackathon validation and paper phase)
+### 9.1 Project team
 
 | Member | Role | Contribution |
 |---|---|---|
@@ -354,7 +352,7 @@ The FLEX burn-time and flame-outcome models embedded in the dashboard are descri
 | Faiza | UI/UX & Domain Researcher (MCS, NUST) | Repository foundation and reproducibility suite (Task 1), interface design, experimental setup and domain synthesis |
 | Kashaf | Embedded Systems & Sensor Lead (MCS, NUST) | Per-sensor sensitivity analysis and LOTO ablation figures (Task 4), telemetry integration |
 
-**Academic supervision.** Prof. Shibli Nisar (Military College of Signals, NUST) supervised the research paper only. The hackathon project and all other work in this repository were done by the team.
+**Research is ongoing**, supervised by Prof. Shibli Nisar (Military College of Signals, NUST). The hackathon project was done by the team.
 
 ### 9.2 NASA Space Apps Challenge 2026 hackathon roster (Nov 2026, Islamabad)
 
@@ -369,7 +367,7 @@ The first prototype (data ingestion, sensor mapping, initial detector and classi
 | Wania | Data Engineer: initial NASA PSI data ingestion and preprocessing |
 | Kashaf | Embedded Systems & Sensor Lead: initial sensor channel mapping and telemetry layer |
 
-We gratefully acknowledge Wania for their contributions to the hackathon prototype. They took part in the hackathon phase only and are not co-authors of the post-hackathon IEEE research extension (Section 9.1).
+We gratefully acknowledge Wania for their contributions to the hackathon prototype. They took part in the hackathon phase.
 
 ### Citation
 
