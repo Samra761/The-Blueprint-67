@@ -59,7 +59,8 @@ export function FloatingTitle({ text, gravity }: { text: string; gravity: boolea
     let float = 0
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.033, (now - last) / 1000)
+      // Frame timestamps can run slightly backwards after a pause; time in here never does.
+      const dt = Math.max(0, Math.min(0.033, (now - last) / 1000))
       last = now
       const t = now / 1000
       const down = heavy.current
@@ -89,6 +90,7 @@ export function FloatingTitle({ text, gravity }: { text: string; gravity: boolea
         l.x += l.vx * dt
         l.y += l.vy * dt
         l.r += l.vr * dt
+        if (!(Math.hypot(l.x, l.y) < 1200)) l.x = l.y = l.r = l.vx = l.vy = l.vr = 0
         l.el.style.transform = `translate3d(${l.x.toFixed(2)}px, ${l.y.toFixed(2)}px, 0) rotate(${l.r.toFixed(2)}deg)`
       }
       pointer.vx *= 0.8

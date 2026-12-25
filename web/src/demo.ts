@@ -144,7 +144,7 @@ class Demo {
 
   private tick = (now: number) => {
     const { silent, t } = this.state
-    const step = (now - this.last) / 1000
+    const step = Math.max(0, (now - this.last) / 1000)
     this.last = now
     // The narration is the clock. While it buffers, currentTime waits and so does the film.
     const next = Math.min(LENGTH, silent || !this.audio ? t + step : this.audio.ended ? LENGTH : this.audio.currentTime)

@@ -7,11 +7,25 @@ import type { Stage } from '../scenes/StageScene'
 import { SceneHost } from '../SceneHost'
 import { reducedMotion, scrollToId } from '../motion'
 
-/** The opening composition: beside the text on wide screens, below it on narrow ones. */
-const opening = (gravity: boolean): Stage => ({
-  gravity: gravity ? 1 : 0, space: gravity ? 0 : 1, flame: 1, smoke: 1, detector: 1, alarm: gravity ? 1 : 0,
-  sensors: 0, noticed: 0,
-  ...(innerWidth >= 900 ? { zoom: 1, x: 0.21, y: 0.05 } : { zoom: 0.68, x: 0, y: -0.235 }),
+/** Where the scene sits: beside the text on wide screens, in the space left below it on narrow ones. */
+function placement(hero: HTMLElement) {
+  if (innerWidth >= 900) return { detector: 1, zoom: 1, x: 0.21, y: 0.05 }
+  const height = hero.offsetHeight
+  const top = hero.querySelector('.actions')!.getBoundingClientRect().bottom - hero.getBoundingClientRect().top
+  // Leave the gravity switch its own strip at the bottom.
+  const room = height - top - 66
+  // The full scene spans 3.5 units from the detector down. Without room for it, show the flame alone.
+  const full = room > 230
+  const [units, middle] = full ? [3.5, 0.9] : [2.1, 0.15]
+  const camera = hero.offsetWidth < height ? 12.2 : 9.6
+  const zoom = Math.min(1.05, ((room * 0.94) / units) * ((0.5735 * camera) / height))
+  const unit = (height * zoom) / (0.5735 * camera)
+  return { detector: full ? 1 : 0, zoom, x: 0, y: 0.5 - ((middle - 0.75) * unit + top + room / 2) / height }
+}
+
+const opening = (gravity: boolean, hero: HTMLElement): Stage => ({
+  gravity: gravity ? 1 : 0, space: gravity ? 0 : 1, flame: 1, smoke: 1, alarm: gravity ? 1 : 0, sensors: 0, noticed: 0,
+  ...placement(hero),
 })
 
 export function Hero() {
@@ -24,15 +38,16 @@ export function Hero() {
   // Open on Earth, then let go once, so the difference explains itself.
   const ready = (s: StageScene) => {
     scene.current = s
-    s.set(opening(true), true)
+    s.set(opening(true, section.current!), true)
     if (reducedMotion()) setGravity(false)
     else setTimeout(() => { if (!touched.current) setGravity(false) }, 2400)
   }
 
   useEffect(() => {
     if (film) return
-    const place = () => scene.current?.set(opening(gravity))
+    const place = () => { if (!demo.get().open) scene.current?.set(opening(gravity, section.current!)) }
     place()
+    void document.fonts.ready.then(place)
     addEventListener('resize', place)
     return () => removeEventListener('resize', place)
   }, [gravity, film])
