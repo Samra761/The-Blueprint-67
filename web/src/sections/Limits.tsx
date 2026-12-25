@@ -20,15 +20,39 @@ export function Limits() {
   )
 }
 
+// Names, roles and wording follow sections 9 and 10 of the repository README.
+const TEAM = [
+  ['Samra', 'Team Lead, GitHub Lead & Lead Systems Architect', 'MCS, NUST'],
+  ['Yousaf', 'ML & AI Lead', 'SEECS, NUST'],
+  ['Hijab', 'Frontend Developer & Literature Synthesis Lead', 'MCS, NUST'],
+  ['Faiza', 'UI/UX & Domain Researcher', 'MCS, NUST'],
+  ['Kashaf', 'Embedded Systems & Sensor Lead', 'MCS, NUST'],
+]
+
 export function Footer() {
   return (
     <footer>
-      <div>
-        <p className="brand">The Blueprint 67</p>
-        <p>Samra, Yousaf, Hijab, Faiza and Kashaf, with Wania on the hackathon prototype. Supervised at the AI & ML Lab, MCS, NUST.</p>
-        <p>Built for the NASA Space Apps Challenge 2026, Islamabad. Data from NASA Physical Sciences Informatics, SAME (PSI-101 and PSI-102).</p>
+      <h2 className="brand">The Blueprint 67</h2>
+      <ul className="team">
+        {TEAM.map(([name, role, school]) => (
+          <li key={name}><strong>{name}</strong><span>{role}</span><span>{school}</span></li>
+        ))}
+      </ul>
+      <div className="credits">
+        <p>
+          Carried out under faculty supervision at the AI & ML Lab, Military College of Signals (MCS), National
+          University of Sciences and Technology (NUST), Pakistan (Prof. Shibli Nisar).
+        </p>
+        <p>
+          The first prototype was built during the NASA Space Apps Challenge 2026 in Islamabad. We gratefully
+          acknowledge Wania, Data Engineer, who took part in the hackathon phase.
+        </p>
+        <p>
+          We thank NASA Physical Sciences Informatics and the SAME, FLEX, BASS-II and Saffire research teams for the
+          flight datasets.
+        </p>
       </div>
-      <ul>
+      <ul className="links">
         <li><a href={REPO}>Source code</a></li>
         <li><a href={`${REPO}/blob/main/docs/reports/Flame_in_Freefall_Technical_Report.pdf`}>Technical report</a></li>
         <li><a href={`${REPO}/blob/main/results/chained_loto_summary.md`}>Full results</a></li>
