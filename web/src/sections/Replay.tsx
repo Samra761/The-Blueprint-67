@@ -20,7 +20,7 @@ function reading(v: number | null | undefined) {
   if (v === null || v === undefined) return 'No reading'
   const a = Math.abs(v)
   if (a >= 1000) return Math.round(v).toLocaleString('en-US')
-  return v.toFixed(a >= 100 ? 0 : a >= 10 ? 1 : 2)
+  return v.toFixed(a >= 100 ? 0 : a >= 10 ? 1 : 2).replace(/^-(?=0\.00$)/, '')
 }
 
 export function Replay({ id, onSelect }: { id: number; onSelect: (id: number) => void }) {
