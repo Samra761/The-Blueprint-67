@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import {
   CHANNELS, MATERIALS, type Channel, type Telemetry, type Test, loadTelemetry, materialName, tests,
 } from '../data/study'
-import { useDemoValue } from '../demo'
 import type { RidgeScene } from '../scenes'
 import { SceneHost } from '../SceneHost'
 import { Segmented } from '../ui'
+import { reducedMotion } from '../motion'
 
 const START = -30
 
@@ -67,13 +67,24 @@ export function Replay({ id, onSelect }: { id: number; onSelect: (id: number) =>
   }, [playing, speed, test.end])
   useEffect(() => { if (playing && now >= test.end) setPlaying(false) }, [playing, now, test.end])
 
-  // Hold in clean air while the page scrolls here, then run at 10 times real speed.
-  useDemoValue(
-    (t) => (t < 5.4 || t >= 13.8 ? null : Math.round(Math.max(START, START + (t - 6.4) * 10) * 10) / 10),
-    (v) => { setPlaying(false); setNow(v) },
-  )
+  // Run the first test once when the scene comes into view, unless the visitor got there first.
+  const view = useRef<HTMLDivElement>(null)
+  const started = useRef(reducedMotion())
+  const hasData = loaded !== null
+  useEffect(() => {
+    if (!ready || !hasData || started.current) return
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || started.current) return
+      started.current = true
+      setNow(START)
+      setPlaying(true)
+    }, { threshold: 0.6 })
+    seen.observe(view.current!)
+    return () => seen.disconnect()
+  }, [ready, hasData])
 
   const toggle = () => {
+    started.current = true
     if (!playing && now >= test.end) setNow(START)
     setPlaying(!playing)
   }
@@ -112,12 +123,14 @@ export function Replay({ id, onSelect }: { id: number; onSelect: (id: number) =>
         <button type="button" className="icon" aria-label="Next test" onClick={() => step(1)}><Chevron /></button>
       </div>
 
+      <div ref={view}>
       <SceneHost
         className="ridge-scene"
         label={`Eight sensor traces from test ${id} drawn as ridges over ${test.end} seconds.`}
         create={(s, canvas, overlay) => new s.RidgeScene(canvas, overlay)}
         onReady={(s) => { scene.current = s; setReady(true) }}
       />
+      </div>
       {error && (
         <p className="notice" role="alert">
           The sensor data for test {id} did not load. Check your connection, then{' '}
@@ -138,7 +151,7 @@ export function Replay({ id, onSelect }: { id: number; onSelect: (id: number) =>
           <input
             type="range" min={START} max={test.end} step={1} value={second} aria-label="Time since the heater switched on"
             aria-valuetext={`${second} seconds`}
-            onChange={(e) => { setPlaying(false); setNow(+e.target.value) }}
+            onChange={(e) => { started.current = true; setPlaying(false); setNow(+e.target.value) }}
             style={{ '--fill': pct(now) } as React.CSSProperties}
           />
         </div>

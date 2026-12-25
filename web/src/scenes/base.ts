@@ -1,6 +1,6 @@
 import { PerspectiveCamera, WebGLRenderer } from 'three'
 
-export const INK = '#18171c'
+export const INK = '#0b0a10'
 export const BONE = '#d9d4cb'
 export const BLUE = '#93a3ff'
 export const GOLD = '#e9a53c'

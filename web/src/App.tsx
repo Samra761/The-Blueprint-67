@@ -1,8 +1,7 @@
 import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { music, saved, useMusic } from './audio'
-import { demo, useDemoValue } from './demo'
-import { DemoPlayer } from './DemoPlayer'
+import { useDemoOpen } from './demo'
 import { scrollToId } from './motion'
 import { Hero } from './sections/Hero'
 import { LeadTime } from './sections/LeadTime'
@@ -18,8 +17,8 @@ export function App() {
   const [menu, setMenu] = useState(false)
   const [here, setHere] = useState('')
   const playing = useMusic()
+  const film = useDemoOpen()
   const open = (id: number) => {
-    demo.pause()
     setTest(id)
     scrollToId('replay-view')
   }
@@ -33,9 +32,6 @@ export function App() {
     return () => seen.disconnect()
   }, [])
 
-  // The demo narrates test 58.
-  useDemoValue<number>((t) => (t < 13.8 ? 58 : null), setTest)
-
   // Someone who left the music on last time gets it back with their first click.
   useEffect(() => {
     if (saved.get('music') !== 'on') return
@@ -48,7 +44,7 @@ export function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <a className="skip" href="#replay">Skip to the replay</a>
-        <nav className={menu ? 'open' : ''} aria-label="Main">
+        <nav inert={film} className={`${menu ? 'open' : ''}${here === 'top' || here === '' ? ' clear' : ''}`} aria-label="Main">
           <a className="brand" href="#top" onClick={() => setMenu(false)}>Flame in Freefall</a>
           <button type="button" className="music" aria-pressed={playing} onClick={() => (playing ? music.stop() : void music.play())}>
             <span className="bars" aria-hidden="true"><i /><i /><i /><i /></span>Music
@@ -64,14 +60,15 @@ export function App() {
         </nav>
         <main>
           <Hero />
+          <div inert={film}>
           <Replay id={test} onSelect={setTest} />
           <LeadTime onOpen={open} />
           <Sensors />
           <Materials onOpen={open} />
           <Limits />
+          </div>
         </main>
-        <Footer />
-        <DemoPlayer />
+        <div inert={film}><Footer /></div>
       </MotionConfig>
     </LazyMotion>
   )

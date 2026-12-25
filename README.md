@@ -8,9 +8,9 @@
 
 **Live site: <https://flame-in-freefall-nu.vercel.app>**
 
-[![The Flame in Freefall website: smoke spreading in all directions around a heated sample in zero gravity, below a ceiling smoke detector](docs/images/web_interface.jpg)](https://flame-in-freefall-nu.vercel.app)
+[![The Flame in Freefall website: a spherical blue flame floating above Earth at night, surrounded by smoke, below a smoke detector](docs/images/web_interface.jpg)](https://flame-in-freefall-nu.vercel.app)
 
-`web/` is a static 3D site that runs on the committed results. It has a gravity demonstration, a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results. A narrated 30-second demo, with a choice of voices, walks through all of it.
+`web/` is a static 3D site that runs on the committed results. It opens on a flame that turns into a floating sphere when gravity is switched off, and has a replay of all 41 SAME tests, a per-test comparison of alarm times, a selector covering all 255 sensor combinations, and per-material identification results. A narrated 45-second film, with a choice of voices, explains the project to someone new to it. Earth imagery: NASA Blue Marble and Black Marble.
 
 ```bash
 cd web

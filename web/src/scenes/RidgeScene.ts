@@ -27,13 +27,16 @@ const vertexShader = /* glsl */ `
 `
 const fragmentShader = /* glsl */ `
   uniform vec3 uColor, uInk;
-  uniform float uNow, uDim;
+  uniform float uNow, uDim, uHot;
   varying float vT, vEdge;
   void main() {
     bool top = vEdge > 1.5;
     bool past = vT <= uNow;
     if (!past && !top) discard;
     vec3 c = top ? mix(uInk, uColor, past ? 1. : .2) : mix(uInk, uColor, .05 + .38 * vEdge * vEdge);
+    // The newest readings glow, so the eye follows the moment being replayed.
+    float front = past ? exp((vT - uNow) / 9.) * uHot : 0.;
+    c += mix(uColor, vec3(1.), .45) * front * (top ? .9 : .15 + .5 * vEdge);
     gl_FragColor = vec4(mix(uInk, c, uDim), 1.);
     #include <colorspace_fragment>
   }
@@ -74,7 +77,7 @@ export class RidgeScene extends Scene3D {
           vertexShader, fragmentShader, side: DoubleSide,
           uniforms: {
             uColor: { value: new Color(color) }, uInk: { value: new Color(INK) },
-            uNow: { value: T1 }, uDim: { value: 1 }, uGrow: { value: 1 },
+            uNow: { value: T1 }, uDim: { value: 1 }, uHot: { value: 0 }, uGrow: { value: 1 },
           },
         }),
       )
@@ -139,12 +142,17 @@ export class RidgeScene extends Scene3D {
   setNow(t: number) {
     this.now = t
     this.dirty = true
-    for (const r of this.ridges) r.material.uniforms.uNow.value = t
+    for (const r of this.ridges) {
+      r.material.uniforms.uNow.value = t
+      r.material.uniforms.uHot.value = t < (this.test?.end ?? T1) ? 1 : 0
+    }
     this.cursor.position.x = x(t)
     this.cursor.visible = t < (this.test?.end ?? T1)
     const show = (mesh: Mesh, label: Label, at: number | undefined) => {
       const on = at !== undefined && t >= at && at <= T1
       mesh.visible = on
+      // Flash as the alarm sounds, then settle.
+      if (on) (mesh.material as MeshBasicMaterial).opacity = 0.13 + 0.5 * Math.exp(-(t - at) / 14)
       label.el.classList.toggle('on', on)
     }
     show(this.model, this.modelLabel, this.test?.model)
@@ -163,7 +171,7 @@ export class RidgeScene extends Scene3D {
     const squeeze = Math.max(0.42, Math.min(1, aspect / 1.9))
     this.world.scale.x = squeeze
     const need = (LENGTH * squeeze * 0.62 + (this.width < 720 ? 1.3 : 2.6)) / (Math.tan((this.camera.fov * Math.PI) / 360) * aspect)
-    this.distance = Math.max(11.5, need)
+    this.distance = Math.max(15.4, need * 1.06)
   }
 
   frame(dt: number) {
@@ -182,7 +190,7 @@ export class RidgeScene extends Scene3D {
     })
     if (!busy && !this.dirty) return
     this.dirty = false
-    this.orbit.place(this.camera, this.distance, [0, 0.45, 0])
+    this.orbit.place(this.camera, this.distance, [0, 0.3, 0])
     this.renderer.render(this.scene, this.camera)
     // Name the ridges at whichever end is nearer the viewer; end-on there is no room for names.
     const right = this.orbit.az > 0

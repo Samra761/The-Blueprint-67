@@ -1,7 +1,8 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 import { music, saved } from './audio'
+import type { Stage } from './scenes/StageScene'
 
-export const LENGTH = 30
+export const LENGTH = 45
 
 export const VOICES = [
   { id: 'michael', name: 'Michael', accent: 'American' },
@@ -13,23 +14,47 @@ export const VOICES = [
 ] as const
 export type Voice = (typeof VOICES)[number]['id']
 
-/** Every voice was recorded to this same timeline, so voices can be swapped mid-sentence. */
-export const CUES = [
-  { at: 0, view: 'smoke-view', text: 'On Earth, smoke rises to the alarm. In orbit, it stays where it started.' },
-  { at: 5.4, view: 'replay-view', text: 'Here are eight sensors from a real NASA test in orbit. The model sounds its alarm three seconds after the heater starts.' },
-  { at: 13.8, view: 'lead-view', text: 'The station’s detector takes about two minutes. With smoke sensors alone, the gap nearly closes.' },
-  { at: 20.2, view: 'sensors-view', text: 'Just two sensors catch every test as fast as all eight.' },
-  { at: 24.4, view: 'materials-view', text: 'Then the model names the material, correctly in 33 of 41 tests.' },
+/** Every voice was recorded to this same timeline, so voices can be swapped at any point. */
+export const LINES = [
+  { at: 0.8, text: 'On Earth, smoke rises.' },
+  { at: 2.9, text: 'That is how a smoke alarm finds a fire.' },
+  { at: 6, text: 'Take gravity away, and nothing rises.' },
+  { at: 9.3, text: 'The smoke hangs where it started, and the alarm stays quiet.' },
+  { at: 13.7, text: 'That is a problem on a space station, where you cannot just step outside.' },
+  { at: 18.4, text: 'So we took real smoke tests that NASA ran in orbit,' },
+  { at: 22.1, text: 'and taught a computer to watch eight sensors at once.' },
+  { at: 25.7, text: 'With a sensor close to the heat, it noticed in 3 seconds.' },
+  { at: 29.8, text: 'The station’s own detector took more than 2 minutes.' },
+  { at: 33.8, text: 'Then it works out what is overheating, and gets it right about 8 times in 10.' },
+  { at: 39.4, text: '' },
 ]
+export const lineAt = (t: number) => LINES.filter((l) => t >= l.at).length - 1
 
-export const cueAt = (t: number) => CUES.filter((c) => t >= c.at).length - 1
+/** What the scene shows at each moment of the film. */
+export function stageAt(t: number): Partial<Stage> {
+  const on = (from: number, to = LENGTH + 1) => (t >= from && t < to ? 1 : 0)
+  return {
+    gravity: on(0, 6.5),
+    space: on(6.9),
+    flame: on(0, 18.4) || (t < 39.2 ? 0.3 : 1),
+    smoke: 1,
+    detector: on(0, 33.8),
+    alarm: on(3.3, 6.2) || on(32.3, 33.8),
+    sensors: on(21.9, 33.6),
+    noticed: on(27.7, 33.6),
+    zoom: t < 6.5 ? 1 : t < 13.6 ? 0.86 : t < 18.3 ? 0.66 : t < 25.6 ? 0.92 : t < 33.7 ? 0.86 : t < 39.2 ? 1.02 : 0.74,
+    x: 0,
+    // The two clocks sit above the scene on phones, so it moves down to make room.
+    y: t < 6.5 ? 0.09 : t >= 25.6 && t < 33.7 && innerWidth < 720 ? 0.02 : t < 33.7 ? 0.13 : t < 39.2 ? 0.15 : 0.27,
+  }
+}
 
 interface State {
   open: boolean
   playing: boolean
   t: number
   voice: Voice
-  /** The narration could not play; the demo continues with captions. */
+  /** The narration could not play; the film continues with captions. */
   silent: boolean
 }
 
@@ -121,7 +146,7 @@ class Demo {
     const { silent, t } = this.state
     const step = (now - this.last) / 1000
     this.last = now
-    // The narration is the clock. While it buffers, currentTime waits and so does the demo.
+    // The narration is the clock. While it buffers, currentTime waits and so does the film.
     const next = Math.min(LENGTH, silent || !this.audio ? t + step : this.audio.ended ? LENGTH : this.audio.currentTime)
     this.set({ t: next })
     if (next >= LENGTH) this.pause()
@@ -131,15 +156,4 @@ class Demo {
 
 export const demo = new Demo()
 export const useDemo = () => useSyncExternalStore(demo.subscribe, demo.get)
-
-/**
- * Let the demo operate a control. `pick` returns the value the control should have at time t,
- * or null while the demo leaves it alone. A visitor's own change holds until the value next changes.
- */
-export function useDemoValue<T extends string | number>(pick: (t: number) => T | null, apply: (v: T) => void) {
-  const value = useSyncExternalStore(demo.subscribe, () => {
-    const s = demo.get()
-    return s.open ? pick(s.t) : null
-  })
-  useEffect(() => { if (value !== null) apply(value) }, [value])
-}
+export const useDemoOpen = () => useSyncExternalStore(demo.subscribe, () => demo.get().open)

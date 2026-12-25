@@ -49,7 +49,7 @@ export function Footer() {
         </p>
         <p>
           We thank NASA Physical Sciences Informatics and the SAME, FLEX, BASS-II and Saffire research teams for the
-          flight datasets.
+          flight datasets. Earth imagery by NASA.
         </p>
       </div>
       <ul className="links">

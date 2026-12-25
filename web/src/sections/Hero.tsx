@@ -1,28 +1,57 @@
 import { useEffect, useRef, useState } from 'react'
-import { demo, useDemoValue } from '../demo'
-import type { SmokeScene } from '../scenes'
+import { demo, stageAt, useDemoOpen } from '../demo'
+import { Film } from '../Film'
+import { FloatingTitle } from '../FloatingTitle'
+import type { StageScene } from '../scenes'
+import type { Stage } from '../scenes/StageScene'
 import { SceneHost } from '../SceneHost'
 import { reducedMotion, scrollToId } from '../motion'
 
+/** The opening composition: beside the text on wide screens, below it on narrow ones. */
+const opening = (gravity: boolean): Stage => ({
+  gravity: gravity ? 1 : 0, space: gravity ? 0 : 1, flame: 1, smoke: 1, detector: 1, alarm: gravity ? 1 : 0,
+  sensors: 0, noticed: 0,
+  ...(innerWidth >= 900 ? { zoom: 1, x: 0.21, y: 0.05 } : { zoom: 0.68, x: 0, y: -0.235 }),
+})
+
 export function Hero() {
-  const scene = useRef<SmokeScene | null>(null)
+  const scene = useRef<StageScene | null>(null)
   const section = useRef<HTMLElement>(null)
-  const [g, setG] = useState(1)
-
-  const change = (v: number) => {
-    setG(v)
-    scene.current?.setGravity(v)
-  }
-
-  // Open with gravity on, then let go of it once, so the difference explains itself.
-  const ready = (s: SmokeScene) => {
-    scene.current = s
-    if (reducedMotion()) change(0)
-    else setTimeout(() => { if (!touched.current) change(0) }, 2600)
-  }
   const touched = useRef(false)
+  const [gravity, setGravity] = useState(true)
+  const film = useDemoOpen()
 
-  useDemoValue((t) => (t < 2.7 ? 1 : 0), (v) => { touched.current = true; change(v) })
+  // Open on Earth, then let go once, so the difference explains itself.
+  const ready = (s: StageScene) => {
+    scene.current = s
+    s.set(opening(true), true)
+    if (reducedMotion()) setGravity(false)
+    else setTimeout(() => { if (!touched.current) setGravity(false) }, 2400)
+  }
+
+  useEffect(() => {
+    if (film) return
+    const place = () => scene.current?.set(opening(gravity))
+    place()
+    addEventListener('resize', place)
+    return () => removeEventListener('resize', place)
+  }, [gravity, film])
+
+  useEffect(() => {
+    if (!film) return
+    touched.current = true
+    scrollTo({ top: 0, behavior: 'instant' })
+    scene.current?.setScroll(0)
+    document.documentElement.classList.add('filming')
+    const show = () => { if (demo.get().open) scene.current?.set(stageAt(demo.get().t)) }
+    show()
+    const stop = demo.subscribe(show)
+    return () => {
+      stop()
+      document.documentElement.classList.remove('filming')
+      setGravity(false)
+    }
+  }, [film])
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,36 +63,36 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="hero" ref={section} id="top">
+    <section className={`hero${film ? ' filming' : ''}`} ref={section} id="top">
       <SceneHost
-        id="smoke-view"
         className="hero-scene"
-        label="Smoke leaving a heated sample beneath a ceiling smoke detector."
-        create={(s, canvas) => new s.SmokeScene(canvas)}
+        label="A flame beneath a smoke detector. With gravity it is tall and its smoke rises. Without gravity it is a blue sphere floating above Earth."
+        create={(s, canvas) => new s.StageScene(canvas)}
         onReady={ready}
       />
-      <div className="hero-copy">
-        <h1>In orbit, smoke never rises to the alarm</h1>
-        <p className="lede">
-          Flame in Freefall reads eight sensors every second to catch overheating material early, then works out what
-          the material is.
-        </p>
-        <div className="actions">
-          <button type="button" className="primary" onClick={() => demo.start()}>Play the 30-second demo</button>
-          <button type="button" className="secondary" onClick={() => scrollToId('replay')}>Replay a real test</button>
-        </div>
-      </div>
-      <div className="gravity">
-        <label htmlFor="gravity">Gravity</label>
-        <input
-          id="gravity" type="range" min={0} max={1} step={0.01} value={g}
-          aria-valuetext={`${g.toFixed(2)} g`}
-          onChange={(e) => { touched.current = true; change(+e.target.value) }}
-          style={{ '--fill': `${g * 100}%` } as React.CSSProperties}
-        />
-        <output htmlFor="gravity">{g.toFixed(2)} g</output>
-        <p>{g > 0.6 ? 'Smoke climbs and reaches the detector.' : g > 0.15 ? 'Smoke climbs weakly.' : 'Smoke stays around the sample.'}</p>
-      </div>
+      {film ? <Film /> : (
+        <>
+          <div className="hero-copy">
+            <FloatingTitle text="In space, smoke never rises to the alarm" gravity={gravity} />
+            <p className="lede">
+              Without gravity, smoke just hangs in the air and detectors find it late. We built an early warning that
+              notices sooner.
+            </p>
+            <div className="actions">
+              <button type="button" className="primary" onClick={() => demo.start()}>Watch the 45-second film</button>
+              <button type="button" className="secondary" onClick={() => scrollToId('replay')}>See the real tests</button>
+            </div>
+          </div>
+          <button
+            type="button" className="gravity" role="switch" aria-checked={gravity}
+            onClick={() => { touched.current = true; setGravity(!gravity) }}
+          >
+            <span className="gravity-name">Gravity</span>
+            <span className="gravity-track" aria-hidden="true"><i /></span>
+            <span className="gravity-state">{gravity ? 'On' : 'Off'}</span>
+          </button>
+        </>
+      )}
     </section>
   )
 }
