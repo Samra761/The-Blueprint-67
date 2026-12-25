@@ -34,8 +34,8 @@ export function SceneHost<S extends Scene3D>({ create, onReady, label, className
       if (gap >= 0 && gap < 11) return
       const dt = Math.max(0, Math.min(0.05, gap / 1000))
       // Long gaps are background throttling, not a slow device.
-      if (gap < 120) slow = gap > 21 ? slow + 1 : Math.max(0, slow - 1)
-      if (slow > 45) {
+      if (gap < 120) slow = gap > 21 ? slow + 1 : Math.max(0, slow - 0.5)
+      if (slow > 24) {
         slow = 0
         scene!.lowerQuality()
       }
@@ -67,7 +67,7 @@ export function SceneHost<S extends Scene3D>({ create, onReady, label, className
     const size = new ResizeObserver(() => {
       if (el.clientWidth && el.clientHeight) scene?.resize(el.clientWidth, el.clientHeight)
     })
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) void start() }, { rootMargin: '600px' })
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) void start() }, { rootMargin: '250px' })
     const seen = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
       run()

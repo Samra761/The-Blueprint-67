@@ -97,10 +97,14 @@ const flameFragment = /* glsl */ `
   varying vec3 vPos;
 
   vec3 glowAt(vec3 p) {
+    // Most of the volume is empty: leave before the texture reads wherever neither flame can reach.
+    bool tall = uG > .01 && dot(p.xz, p.xz) < .5;
+    bool round = uG < .99 && dot(p, p) < 1.05;
+    if (!tall && !round) return vec3(0.);
     float n = texture(uNoise, p * vec3(.5, .3, .5) + vec3(0., -uTime * .62 * uG - uTime * .02, uTime * .03)).r - .5;
     float f = texture(uNoise, p * vec3(1.15, .7, 1.15) + vec3(.3, -uTime * 1.15 * uG, .1)).r - .5;
     vec3 e = vec3(0.);
-    if (uG > .01) {
+    if (tall) {
       // On Earth: hot gas rises and stretches the flame into a point.
       float h = (p.y + .18) / (1.75 * mix(.45, 1., uG));
       vec2 q = p.xz + vec2(n, f) * .42 * smoothstep(.15, 1., h) * uG;
@@ -112,7 +116,7 @@ const flameFragment = /* glsl */ `
       e += (warm * (skin * 1.3 + body * 7.4) * smoothstep(.04, .3, h) * (1.15 - h * .5)
          + vec3(.1, .26, 1.) * skin * 1.7 * smoothstep(.3, .05, h)) * uG * uG;
     }
-    if (uG < .99) {
+    if (round) {
       // In orbit: nothing rises, so the flame closes into a thin blue shell.
       float z = 1. - uG;
       float size = mix(.3, .68, z);
@@ -133,7 +137,7 @@ const flameFragment = /* glsl */ `
     vec3 lo = min(t1, t2), hi = max(t1, t2);
     float near = max(max(lo.x, lo.y), max(lo.z, 0.)), far = min(hi.x, min(hi.y, hi.z));
     if (far <= near) discard;
-    const float N = 21.;
+    const float N = 18.;
     float ds = (far - near) / N;
     float t = near + ds * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
     vec3 sum = vec3(0.);
@@ -181,7 +185,7 @@ const smokeFragment = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - .5) * 2.;
     float a = smoothstep(1., .1, d) * smoothstep(0., .1, vAge) * pow(1. - vAge, .9);
-    gl_FragColor = vec4(mix(uHot, uSmoke, smoothstep(.02, .22, vAge)), a * .42 * uFade);
+    gl_FragColor = vec4(mix(uHot, uSmoke, smoothstep(.02, .22, vAge)), a * .5 * uFade);
     #include <colorspace_fragment>
   }
 `
@@ -378,13 +382,13 @@ export class StageScene extends Scene3D {
     glow.frustumCulled = false
     glow.renderOrder = 1
 
-    const n = innerWidth < 720 ? 2200 : 3800
+    const n = innerWidth < 720 ? 1900 : 2900
     const seed = new Float32Array(n * 4)
     const size = new Float32Array(n)
     for (let i = 0; i < n; i++) {
       const v = new Vector3().randomDirection()
       seed.set([v.x, v.y, v.z, Math.random()], i * 4)
-      size[i] = 0.032 + 0.085 * Math.random() ** 3
+      size[i] = 0.034 + 0.08 * Math.random() ** 3
     }
     const smokeGeometry = new BufferGeometry()
     smokeGeometry.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3))
